@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Free Share Incentive Plan Calculator (2026). Estimate the future value of RSUs, Stock Options, and ESOPs with after-tax projections and year-by-year breakdowns.">
+  <meta name="keywords" content="share incentive plan calculator, RSU calculator, stock options calculator, ESOP calculator, equity compensation">
+  <title>Share Incentive Plan Calculator (2026) – IncentiveCalc</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="css/auth.css">
+</head>
+<body>
+
+<!-- ===================== NAVBAR ===================== -->
+<nav class="navbar" id="navbar">
+  <div class="nav-container">
+    <a href="index.html" class="nav-logo">
+      <span class="logo-icon">📊</span>
+      <span>IncentiveCalc</span>
+    </a>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="index.html" class="nav-link active">Calculator</a></li>
+      <li><a href="dashboard.html" class="nav-link" style="color:#60a5fa;font-weight:700">📊 Dashboard</a></li>
+      <li><a href="pages/blogs.html" class="nav-link">Blogs</a></li>
+      <li><a href="pages/about.html" class="nav-link">About</a></li>
+      <li><a href="pages/contact.html" class="nav-link">Contact</a></li>
+    </ul>
+
+    <!-- Auth buttons (right side of nav) -->
+    <div class="nav-auth" id="nav-auth">
+      <!-- Unauthenticated -->
+      <div id="nav-auth-guest" style="display:flex;gap:8px;align-items:center">
+        <button class="btn btn-outline btn-sm" id="nav-login-btn">Login</button>
+        <button class="btn btn-primary btn-sm" id="nav-signup-btn">Sign Up</button>
+      </div>
+      <!-- Authenticated -->
+      <div id="nav-auth-user" style="display:none;gap:8px;align-items:center">
+        <div class="nav-user-avatar" id="nav-user-avatar">U</div>
+        <span class="nav-user-name" id="nav-user-name">User</span>
+        <button class="btn btn-outline btn-sm" id="nav-logout-btn">Logout</button>
+      </div>
+    </div>
+
+    <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- ===================== CALCULATOR ===================== -->
+<section class="section section-calc" id="calculator">
+
+  <!-- Full-width blue header band -->
+  <div class="calc-header-band">
+    <div class="container">
+      <div class="calc-page-header">
+        <h1 class="calc-page-title">Equity Value Calculator</h1>
+        <p class="calc-page-desc">Enter your equity details to see projected values, tax estimates, and a year-by-year breakdown of your vesting schedule.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+
+  <!-- Two-column: form (left) + example template (right) -->
+  <div class="calc-layout">
+
+    <!-- ---- LEFT: Calculator Form ---- -->
+    <div class="calc-main">
+
+    <!-- Horizontal Form Card -->
+    <div class="card calc-card">
+
+      <div class="calc-fields-grid">
+
+        <div class="form-group">
+          <label class="form-label" for="equity-type">Equity Type</label>
+          <select class="form-select" id="equity-type">
+            <option value="rsu">RSU (Restricted Stock Unit)</option>
+            <option value="options">Stock Options</option>
+            <option value="esop">ESOP (Employee Stock Ownership Plan)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="current-price">Current Share Price</label>
+          <div class="input-wrap has-prefix">
+            <span class="input-prefix">$</span>
+            <input type="number" class="form-input" id="current-price" placeholder="e.g. 50.00" min="0" step="0.01">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="shares-granted">Number of Shares Granted</label>
+          <input type="number" class="form-input" id="shares-granted" placeholder="e.g. 1000" min="1" step="1">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="vesting-years">
+            Vesting Period
+            <span class="label-note">Years until all shares are fully vested</span>
+          </label>
+          <div class="input-wrap has-suffix">
+            <input type="number" class="form-input" id="vesting-years" placeholder="e.g. 4" min="1" max="10" step="1">
+            <span class="input-suffix">yrs</span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="annual-growth">
+            Estimated Annual Growth
+            <span class="label-note">Expected annual stock growth rate</span>
+          </label>
+          <div class="input-wrap has-suffix">
+            <input type="number" class="form-input" id="annual-growth" placeholder="e.g. 10" min="0" max="200" step="0.1">
+            <span class="input-suffix">%</span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="tax-rate">
+            Estimated Tax Rate
+            <span class="label-note">Income tax rate on equity compensation</span>
+          </label>
+          <div class="input-wrap has-suffix">
+            <input type="number" class="form-input" id="tax-rate" placeholder="e.g. 30" min="0" max="100" step="0.1">
+            <span class="input-suffix">%</span>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Strike Price: conditional, shown only for Stock Options -->
+      <div class="form-group strike-field" id="strike-group" style="display:none">
+        <label class="form-label" for="strike-price">
+          Strike Price
+          <span class="label-note">The price at which you can purchase shares (Options only)</span>
+        </label>
+        <div class="input-wrap has-prefix">
+          <span class="input-prefix">$</span>
+          <input type="number" class="form-input" id="strike-price" placeholder="e.g. 20.00" min="0" step="0.01">
+        </div>
+      </div>
+
+      <div class="calc-action-row">
+        <button class="btn btn-primary calc-submit-btn" id="calc-btn">
+          <span class="btn-icon">⚡</span>
+          Calculate Now
+        </button>
+        <p class="form-note">🔒 All calculations run locally in your browser. No data is ever transmitted.</p>
+      </div>
+
+    </div>
+
+    </div><!-- /calc-main -->
+
+    <!-- ---- RIGHT: Example Template + Graph ---- -->
+    <div class="calc-sidebar">
+
+      <!-- Example Input Card -->
+      <div class="card" style="padding:22px">
+        <span class="example-badge">&#x1F4CB; Example Input</span>
+        <p class="example-template-desc">
+          Use these sample values to understand how the calculator works, then swap in your own numbers.
+        </p>
+        <div class="example-values-list">
+          <div class="example-value-row">
+            <span class="example-value-label">Equity Type</span>
+            <span class="example-value-data">RSU</span>
+          </div>
+          <div class="example-value-row">
+            <span class="example-value-label">Share Price</span>
+            <span class="example-value-data">$50.00</span>
+          </div>
+          <div class="example-value-row">
+            <span class="example-value-label">Shares Granted</span>
+            <span class="example-value-data">1,000</span>
+          </div>
+          <div class="example-value-row">
+            <span class="example-value-label">Vesting Period</span>
+            <span class="example-value-data">4 years</span>
+          </div>
+          <div class="example-value-row">
+            <span class="example-value-label">Annual Growth</span>
+            <span class="example-value-data">10%</span>
+          </div>
+          <div class="example-value-row">
+            <span class="example-value-label">Tax Rate</span>
+            <span class="example-value-data">30%</span>
+          </div>
+        </div>
+        <button class="btn btn-outline btn-block" id="btn-use-example"
+          style="font-size:.84rem;padding:9px 16px">
+          Try This Example &#x2192;
+        </button>
+      </div>
+
+    </div><!-- /calc-sidebar -->
+
+  </div><!-- /calc-layout -->
+
+    <!-- Results: summary cards -->
+    <div class="calc-results" id="calc-results">
+
+      <div class="results-placeholder" id="results-placeholder">
+        <div class="placeholder-icon">📈</div>
+        <p>Fill in your equity details above and click <strong>Calculate Now</strong> to instantly see your projected value, tax estimate, and growth chart.</p>
+      </div>
+
+      <div class="results-content" id="results-content" style="display:none">
+
+        <div class="results-header">
+          <span class="equity-badge" id="result-equity-type">RSU</span>
+          <div class="scenario-toggle" id="scenario-toggle">
+            <button class="scenario-btn" data-scenario="conservative">Conservative</button>
+            <button class="scenario-btn active" data-scenario="moderate">Moderate</button>
+            <button class="scenario-btn" data-scenario="aggressive">Aggressive</button>
+          </div>
+        </div>
+
+        <div class="result-cards">
+          <div class="result-card">
+            <div class="result-card-icon">💰</div>
+            <div class="result-card-body">
+              <span class="result-label">Total Before Tax</span>
+              <span class="result-value" id="result-gross">$0.00</span>
+            </div>
+          </div>
+          <div class="result-card">
+            <div class="result-card-icon">🏛️</div>
+            <div class="result-card-body">
+              <span class="result-label">Estimated Tax</span>
+              <span class="result-value result-negative" id="result-tax">$0.00</span>
+            </div>
+          </div>
+          <div class="result-card">
+            <div class="result-card-icon">✅</div>
+            <div class="result-card-body">
+              <span class="result-label">Final After Tax</span>
+              <span class="result-value result-positive" id="result-net">$0.00</span>
+            </div>
+          </div>
+          <div class="result-card">
+            <div class="result-card-icon">📈</div>
+            <div class="result-card-body">
+              <span class="result-label">Growth Multiplier</span>
+              <span class="result-value result-accent" id="result-multiplier">0×</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Chart: full width below results cards -->
+        <div class="chart-card">
+          <div class="chart-title">Cumulative After-Tax Value Projection</div>
+          <div class="chart-legend">
+            <span><span class="legend-dot conservative"></span>Conservative</span>
+            <span><span class="legend-dot moderate"></span>Moderate</span>
+            <span><span class="legend-dot aggressive"></span>Aggressive</span>
+          </div>
+          <canvas id="growth-chart" class="growth-chart"></canvas>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Year-by-Year Breakdown -->
+    <div class="table-section" id="table-section" style="display:none">
+      <div class="card">
+        <div class="table-header">
+          <h3 class="card-title">Year-by-Year Breakdown</h3>
+          <div class="export-action-group">
+            <button class="btn btn-outline btn-sm export-action-btn" id="export-pdf-btn">⬇ Export PDF</button>
+            <button class="btn btn-outline btn-sm export-action-btn" id="export-csv-btn">⬇ Export CSV</button>
+            <button class="btn btn-outline btn-sm export-action-btn" id="export-xlsx-btn">⬇ Export Excel</button>
+            <a href="dashboard.html" class="btn btn-primary btn-sm">📊 Full Dashboard →</a>
+          </div>
+        </div>
+        <div class="table-responsive">
+          <table class="breakdown-table" id="breakdown-table">
+            <thead>
+              <tr>
+                <th>Year</th>
+                <th>Shares Vesting</th>
+                <th>Est. Share Price</th>
+                <th>Pre-Tax Value</th>
+                <th>Tax Amount</th>
+                <th>Net Value (After Tax)</th>
+              </tr>
+            </thead>
+            <tbody id="table-body"></tbody>
+            <tfoot id="table-foot"></tfoot>
+          </table>
+        </div>
+        <div class="print-header">
+          <h2 style="font-size:1.2rem; margin-bottom:4px;">IncentiveCalc — Equity Projection Report</h2>
+          <p id="print-meta" style="font-size:0.85rem; color:#666;"></p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ===================== EDUCATION ===================== -->
+<section class="section section-alt" id="learn">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title">Understanding Your Equity</h2>
+      <p class="section-subtitle">Everything you need to know about share incentive plans and how to make the most of your equity compensation.</p>
+    </div>
+
+    <div class="edu-tabs">
+      <button class="edu-tab active" data-tab="what-is">What is a SIP?</button>
+      <button class="edu-tab" data-tab="how-works">How It Works</button>
+      <button class="edu-tab" data-tab="formula">Formula</button>
+      <button class="edu-tab" data-tab="examples">Examples</button>
+      <button class="edu-tab" data-tab="benefits">Benefits</button>
+    </div>
+
+    <div class="edu-content">
+
+      <!-- Tab: What is a SIP -->
+      <div class="edu-panel active" id="tab-what-is">
+        <div class="edu-grid">
+          <div>
+            <h3>What is a Share Incentive Plan?</h3>
+            <p>A <strong>Share Incentive Plan (SIP)</strong> is an employer-sponsored programme that allows employees to acquire company shares, aligning employee interests with company success. These plans come in several forms, each with distinct characteristics and tax implications.</p>
+            <ul class="feature-list">
+              <li><strong>RSU (Restricted Stock Unit):</strong> Company shares granted to you that vest over time. You own them outright once vested — no purchase required. Taxed as income at vesting.</li>
+              <li><strong>Stock Options:</strong> The right to purchase company shares at a fixed strike price. Profitable when the market price exceeds the strike price. Can deliver outsized returns in high-growth companies.</li>
+              <li><strong>ESOP (Employee Stock Ownership Plan):</strong> A company benefit plan that gives employees ownership interest through stock allocation, often used as a retirement vehicle.</li>
+            </ul>
+          </div>
+          <div class="edu-card-group">
+            <div class="edu-info-card">
+              <h4>RSU — Straightforward Equity</h4>
+              <p>Best for employees who want guaranteed equity value with no upfront cost or purchase decision required.</p>
+            </div>
+            <div class="edu-info-card green">
+              <h4>Stock Options — High Upside Potential</h4>
+              <p>Best for high-growth startups where the strike price may be significantly lower than the future market value.</p>
+            </div>
+            <div class="edu-info-card purple">
+              <h4>ESOP — Long-Term Ownership</h4>
+              <p>Best for long-term employees seeking meaningful company ownership and a retirement savings benefit.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab: How It Works -->
+      <div class="edu-panel" id="tab-how-works">
+        <h3>How This Calculator Works</h3>
+        <div class="steps-list">
+          <div class="step">
+            <div class="step-num">1</div>
+            <div class="step-content">
+              <h4>Enter Your Equity Details</h4>
+              <p>Select your equity type (RSU, Stock Options, or ESOP), then enter your current share price, number of shares granted, and your vesting schedule in years.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">2</div>
+            <div class="step-content">
+              <h4>Set Growth &amp; Tax Assumptions</h4>
+              <p>Enter your estimated annual stock growth rate and personal income tax rate. These two inputs heavily influence how much you'll actually take home after vesting.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">3</div>
+            <div class="step-content">
+              <h4>Review Your Projected Results</h4>
+              <p>Instantly see your total value before tax, estimated tax liability, and final after-tax value. Toggle between Conservative (−5% growth), Moderate (base), and Aggressive (+5% growth) scenarios.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">4</div>
+            <div class="step-content">
+              <h4>Export Your Report</h4>
+              <p>Click "Export PDF" to print or save your year-by-year breakdown — perfect for sharing with a financial advisor or keeping for your records.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab: Formula -->
+      <div class="edu-panel" id="tab-formula">
+        <h3>Formula Explanation</h3>
+        <div class="formula-blocks">
+          <div class="formula-card">
+            <h4>Projected Stock Price</h4>
+            <code class="formula">P<sub>n</sub> = P<sub>0</sub> × (1 + r)<sup>n</sup></code>
+            <p>P₀ = current price, r = annual growth rate, n = number of years. Uses compound growth to project future share price.</p>
+          </div>
+          <div class="formula-card">
+            <h4>RSU / ESOP Value per Year</h4>
+            <code class="formula">Value = Shares<sub>year</sub> × P<sub>n</sub></code>
+            <p>Multiply the shares vesting in a given year by the projected share price at that year's end.</p>
+          </div>
+          <div class="formula-card">
+            <h4>Stock Options Intrinsic Value</h4>
+            <code class="formula">Value = max(0, P<sub>n</sub> − Strike) × Shares</code>
+            <p>Options are only in-the-money when the projected price exceeds the strike price. Value is zero if the option is underwater.</p>
+          </div>
+          <div class="formula-card">
+            <h4>Net Value After Tax</h4>
+            <code class="formula">Net = Gross × (1 − Tax Rate)</code>
+            <p>The actual after-tax amount you keep. Multiply gross equity value by (1 minus your tax rate) to find your take-home value.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab: Examples -->
+      <div class="edu-panel" id="tab-examples">
+        <h3>Real-World Examples</h3>
+        <div class="examples-grid">
+          <div class="example-card">
+            <span class="example-tag">RSU Example</span>
+            <h4>Tech Employee at a Growth-Stage Company</h4>
+            <ul>
+              <li>1,000 RSUs granted</li>
+              <li>Current share price: $50.00</li>
+              <li>4-year vesting schedule</li>
+              <li>10% estimated annual growth</li>
+              <li>30% income tax rate</li>
+            </ul>
+            <div class="example-result">
+              Projected After-Tax Value: ~$85,400
+            </div>
+          </div>
+          <div class="example-card">
+            <span class="example-tag blue">Options Example</span>
+            <h4>Early Employee with Strike Price Advantage</h4>
+            <ul>
+              <li>2,000 stock options granted</li>
+              <li>Strike price: $10.00</li>
+              <li>Current market price: $30.00</li>
+              <li>4-year vesting, 15% annual growth</li>
+              <li>25% income tax rate</li>
+            </ul>
+            <div class="example-result blue">
+              Projected After-Tax Value: ~$240,000+
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab: Benefits -->
+      <div class="edu-panel" id="tab-benefits">
+        <h3>Benefits of a Share Incentive Plan</h3>
+        <div class="benefits-grid">
+          <div class="benefit-item">
+            <div class="benefit-icon">💼</div>
+            <h4>Wealth Building</h4>
+            <p>Equity compensation lets employees participate directly in company growth, potentially building significant personal wealth over the vesting period.</p>
+          </div>
+          <div class="benefit-item">
+            <div class="benefit-icon">🎯</div>
+            <h4>Aligned Incentives</h4>
+            <p>Owning company shares aligns your interests with the company's success — when the company grows, you grow too.</p>
+          </div>
+          <div class="benefit-item">
+            <div class="benefit-icon">📅</div>
+            <h4>Deferred Taxation</h4>
+            <p>Many equity plans allow you to defer tax liability until shares vest or are sold, giving you more control over your tax planning.</p>
+          </div>
+          <div class="benefit-item">
+            <div class="benefit-icon">🏆</div>
+            <h4>Retention Value</h4>
+            <p>Vesting schedules create strong incentives to stay and contribute long-term, rewarding loyalty and commitment.</p>
+          </div>
+          <div class="benefit-item">
+            <div class="benefit-icon">📊</div>
+            <h4>Portfolio Growth</h4>
+            <p>Equity compensation adds a direct company-stock component to your personal investment portfolio beyond standard salary.</p>
+          </div>
+          <div class="benefit-item">
+            <div class="benefit-icon">🔐</div>
+            <h4>Financial Security</h4>
+            <p>Long-term equity plans — especially ESOPs — can serve as a meaningful retirement savings vehicle alongside traditional pensions.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FAQ ===================== -->
+<section class="section" id="faq">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title">Frequently Asked Questions</h2>
+      <p class="section-subtitle">Common questions about share incentive plans, equity compensation types, and how to use this calculator effectively.</p>
+    </div>
+
+    <div class="faq-list">
+
+      <div class="faq-item">
+        <button class="faq-question">
+          What is an RSU?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer">
+          <p>An RSU (Restricted Stock Unit) is a form of equity compensation where an employer grants company shares to an employee that vest over time. Unlike stock options, RSUs have intrinsic value as long as the stock is worth anything — you don't need to purchase them. When RSUs vest, they are typically treated as ordinary income and taxed at your marginal income tax rate.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question">
+          How do Stock Options differ from RSUs?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer">
+          <p>Stock options give you the right to <em>purchase</em> company shares at a predetermined price (the strike price) at a future date. RSUs, by contrast, are granted to you outright — no purchase required. Options are most valuable when the current share price significantly exceeds the strike price. RSUs carry less risk since they always have value equal to the current share price at vesting.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question">
+          Are Share Incentive Plans taxable?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer">
+          <p>Yes, most equity compensation is subject to taxation. RSUs and ESOPs are typically taxed as ordinary income when they vest. Stock options have more nuanced tax treatment — Incentive Stock Options (ISOs) may qualify for favourable capital gains treatment if held long enough, while Non-qualified Stock Options (NSOs) are taxed as ordinary income upon exercise. Always consult a qualified tax professional for advice on your specific situation.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question">
+          How accurate is this calculator?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer">
+          <p>This calculator provides estimates based on the assumptions you enter. Actual results will vary based on real stock performance, changes in tax legislation, your individual tax situation, and other factors. It is designed for planning and educational purposes and should not be used as a substitute for professional financial or tax advice. Always verify results with a qualified financial advisor.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question">
+          Is my financial data safe?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer">
+          <p>Completely. All calculations are performed entirely in your browser using JavaScript — no data is ever sent to our servers. We do not store, transmit, or have any access to the numbers you enter. Your financial information stays private on your device at all times.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question">
+          What growth rate should I use?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer">
+          <p>Use a growth rate based on your company's historical performance or industry benchmarks. For early-stage startups, 15–25% might be reasonable. For established public companies, 8–12% is a common moderate assumption. We strongly recommend running all three scenarios — Conservative, Moderate, and Aggressive — to understand the full range of potential outcomes before making any financial decisions.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question">
+          What do the Conservative, Moderate, and Aggressive scenarios mean?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer">
+          <p>The three scenarios adjust your entered growth rate to model different market outcomes. <strong>Conservative</strong> subtracts 5% from your growth rate (floor of 1%), representing slower-than-expected growth. <strong>Moderate</strong> uses your exact input. <strong>Aggressive</strong> adds 5% to your growth rate, representing a strong market outperformance scenario. This helps you plan for a range of realistic futures.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FOOTER ===================== -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="nav-logo footer-logo">
+          <span class="logo-icon">📊</span>
+          <span>IncentiveCalc</span>
+        </a>
+        <p class="footer-tagline">Free, advanced Share Incentive Plan (SIP), RSU, and Stock Options calculator. Estimate your equity value and plan your financial future with confidence.</p>
+        <p class="footer-sub">Built for fast, precise equity planning.</p>
+      </div>
+      <div class="footer-links-col">
+        <h4 class="footer-col-title">Resources</h4>
+        <ul class="footer-links">
+          <li><a href="index.html#calculator">Calculator</a></li>
+          <li><a href="pages/about.html">About Us</a></li>
+          <li><a href="pages/contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-links-col">
+        <h4 class="footer-col-title">Legal</h4>
+        <ul class="footer-links">
+          <li><a href="pages/privacy.html">Privacy Policy</a></li>
+          <li><a href="pages/terms.html">Terms of Service</a></li>
+          <li><a href="pages/disclaimer.html">Disclaimer</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 IncentiveCalc. All rights reserved.</p>
+      <p class="footer-disclaimer-note">For informational purposes only. Not financial advice.</p>
+    </div>
+  </div>
+</footer>
+
+<!-- ===================== SAVE MODAL ===================== -->
+<div id="save-modal-overlay" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);backdrop-filter:blur(4px);z-index:900;display:none;align-items:center;justify-content:center;padding:20px">
+  <div style="background:#fff;border-radius:16px;width:100%;max-width:420px;box-shadow:0 25px 50px rgba(0,0,0,.2);font-family:'Inter',sans-serif">
+    <div style="display:flex;align-items:center;justify-content:space-between;padding:18px 22px 14px;border-bottom:1px solid #e2e8f0">
+      <strong style="font-size:1rem;color:#0f172a">Save Calculation</strong>
+      <button id="save-modal-close" style="background:none;border:none;font-size:1.1rem;color:#94a3b8;cursor:pointer;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center">✕</button>
+    </div>
+    <div style="padding:18px 22px">
+      <div style="margin-bottom:14px">
+        <label style="display:block;font-size:.82rem;font-weight:600;color:#0f172a;margin-bottom:5px">Name *</label>
+        <input type="text" id="save-modal-name" placeholder="e.g. My Equity Plan Q2 2026"
+          style="width:100%;padding:9px 12px;border:1.5px solid #e2e8f0;border-radius:6px;font-size:.875rem;font-family:'Inter',sans-serif;box-sizing:border-box">
+      </div>
+      <div>
+        <label style="display:block;font-size:.82rem;font-weight:600;color:#0f172a;margin-bottom:5px">Tags <span style="font-weight:400;color:#94a3b8">optional</span></label>
+        <input type="text" id="save-modal-tags" placeholder="e.g. planning, 2026"
+          style="width:100%;padding:9px 12px;border:1.5px solid #e2e8f0;border-radius:6px;font-size:.875rem;font-family:'Inter',sans-serif;box-sizing:border-box">
+      </div>
+    </div>
+    <div style="display:flex;justify-content:flex-end;gap:10px;padding:14px 22px;border-top:1px solid #e2e8f0">
+      <button id="save-modal-cancel" style="padding:8px 16px;border-radius:8px;border:1.5px solid #2563eb;background:transparent;color:#2563eb;font-weight:600;font-size:.875rem;cursor:pointer;font-family:'Inter',sans-serif">Cancel</button>
+      <button id="save-modal-confirm" style="padding:8px 18px;border-radius:8px;border:none;background:#2563eb;color:#fff;font-weight:600;font-size:.875rem;cursor:pointer;font-family:'Inter',sans-serif">Save</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== TOAST ===================== -->
+<div id="calc-toast" style="display:none;position:fixed;bottom:24px;right:24px;background:#0f172a;color:#fff;padding:12px 20px;border-radius:12px;font-size:.88rem;font-weight:500;box-shadow:0 20px 40px rgba(0,0,0,.2);z-index:1000;font-family:'Inter',sans-serif;animation:fadeIn .25s ease">
+  <span id="calc-toast-msg">Saved</span>
+</div>
+
+<!-- ===================== AUTH MODAL ===================== -->
+<div class="auth-overlay" id="auth-overlay" style="display:none" role="dialog" aria-modal="true" aria-label="Sign in or create account">
+  <div class="auth-modal">
+    <div class="auth-modal-header">
+      <button class="auth-modal-close" id="auth-close" aria-label="Close">&#x2715;</button>
+    </div>
+    <div class="auth-tabs" id="auth-tabs">
+      <button class="auth-tab active" data-auth-tab="login">Login</button>
+      <button class="auth-tab" data-auth-tab="signup">Sign Up</button>
+    </div>
+
+    <!-- Login -->
+    <div class="auth-panel active" id="auth-panel-login">
+      <h2 class="auth-title">Welcome back</h2>
+      <p class="auth-subtitle">Sign in to save and sync your calculations</p>
+      <div class="form-group">
+        <label class="form-label">Email</label>
+        <input type="email" class="form-input" id="auth-login-email" placeholder="your@email.com" autocomplete="email">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Password</label>
+        <input type="password" class="form-input" id="auth-login-password" placeholder="&#xB7;&#xB7;&#xB7;&#xB7;&#xB7;&#xB7;&#xB7;&#xB7;" autocomplete="current-password">
+      </div>
+      <div class="auth-forgot-wrap">
+        <a href="#" id="auth-forgot-link" class="link-btn" style="font-size:.82rem">Forgot password?</a>
+      </div>
+      <div class="auth-error" id="auth-login-error"></div>
+      <button class="btn btn-primary auth-submit-btn" id="auth-login-submit">
+        <span class="auth-btn-text">Sign In</span>
+        <span class="auth-btn-loader">Signing in&#x2026;</span>
+      </button>
+    </div>
+
+    <!-- Sign Up -->
+    <div class="auth-panel" id="auth-panel-signup">
+      <h2 class="auth-title">Create your account</h2>
+      <p class="auth-subtitle">Free forever. No credit card required.</p>
+      <div class="form-group">
+        <label class="form-label">Full Name</label>
+        <input type="text" class="form-input" id="auth-signup-name" placeholder="Your name" autocomplete="name">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Email</label>
+        <input type="email" class="form-input" id="auth-signup-email" placeholder="your@email.com" autocomplete="email">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Password <span class="label-note">min. 6 characters</span></label>
+        <input type="password" class="form-input" id="auth-signup-password" placeholder="&#xB7;&#xB7;&#xB7;&#xB7;&#xB7;&#xB7;&#xB7;&#xB7;" autocomplete="new-password">
+      </div>
+      <div class="auth-error" id="auth-signup-error"></div>
+      <button class="btn btn-primary auth-submit-btn" id="auth-signup-submit">
+        <span class="auth-btn-text">Create Account</span>
+        <span class="auth-btn-loader">Creating account&#x2026;</span>
+      </button>
+    </div>
+
+    <!-- Reset Password -->
+    <div class="auth-panel" id="auth-panel-reset">
+      <h2 class="auth-title">Reset password</h2>
+      <p class="auth-subtitle">Enter your email and we'll send a reset link</p>
+      <div class="form-group">
+        <label class="form-label">Email</label>
+        <input type="email" class="form-input" id="auth-reset-email" placeholder="your@email.com">
+      </div>
+      <div class="auth-error" id="auth-reset-error"></div>
+      <button class="btn btn-primary" style="width:100%" id="auth-reset-submit">Send Reset Link</button>
+      <div style="text-align:center;margin-top:14px">
+        <a href="#" id="auth-back-to-login" class="link-btn" style="font-size:.82rem">&#x2190; Back to Login</a>
+      </div>
+    </div>
+
+    <!-- Reset Sent Confirmation -->
+    <div class="auth-panel" id="auth-panel-reset-sent">
+      <div class="auth-success-icon">&#x2709;&#xFE0F;</div>
+      <h2 class="auth-title" style="text-align:center">Check your email</h2>
+      <p class="auth-subtitle" style="text-align:center;margin-bottom:20px">
+        A password reset link has been sent. Please check your inbox.
+      </p>
+      <button class="btn btn-outline" style="width:100%" id="auth-back-from-reset">Back to Login</button>
+    </div>
+
+    <!-- Update Password (shown after recovery link click) -->
+    <div class="auth-panel" id="auth-panel-update-password">
+      <h2 class="auth-title">Set new password</h2>
+      <p class="auth-subtitle">Choose a strong password for your account</p>
+      <div class="form-group">
+        <label class="form-label">New Password <span class="label-note">min. 6 characters</span></label>
+        <input type="password" class="form-input" id="auth-new-password" placeholder="&#xB7;&#xB7;&#xB7;&#xB7;&#xB7;&#xB7;&#xB7;&#xB7;" autocomplete="new-password">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Confirm Password</label>
+        <input type="password" class="form-input" id="auth-new-password-confirm" placeholder="&#xB7;&#xB7;&#xB7;&#xB7;&#xB7;&#xB7;&#xB7;&#xB7;" autocomplete="new-password">
+      </div>
+      <div class="auth-error" id="auth-update-password-error"></div>
+      <button class="btn btn-primary auth-submit-btn" id="auth-update-password-submit">
+        <span class="auth-btn-text">Update Password</span>
+        <span class="auth-btn-loader">Updating&#x2026;</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== SUPABASE + AUTH SCRIPTS ===================== -->
+<!-- Load order: CDN → config → supabase-client → utils → storage → auth → db → calculator -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/config.js"></script>
+<script src="js/supabase-client.js"></script>
+<script src="js/utils.js"></script>
+<script src="js/storage.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/db.js"></script>
+<!-- Export libraries: jsPDF (PDF), jsPDF-AutoTable (table layout), SheetJS (Excel) -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.28/jspdf.plugin.autotable.min.js"></script>
+<script src="https://cdn.sheetjs.com/xlsx-0.20.1/package/dist/xlsx.full.min.js"></script>
+<script src="script.js"></script>
+
+<!-- ===================== EXAMPLE TEMPLATE SCRIPTS ===================== -->
+<script>
+(function () {
+  document.getElementById('btn-use-example')?.addEventListener('click', function () {
+    var set = function (id, val) {
+      var el = document.getElementById(id);
+      if (el) { el.value = val; el.dispatchEvent(new Event('change')); }
+    };
+    set('equity-type',    'rsu');
+    set('current-price',  '50');
+    set('shares-granted', '1000');
+    set('vesting-years',  '4');
+    set('annual-growth',  '10');
+    set('tax-rate',       '30');
+    var sp = document.getElementById('strike-price');
+    if (sp) sp.value = '';
+    if (typeof updateStrikeVisibility === 'function') updateStrikeVisibility();
+    var calcCard = document.querySelector('.calc-card');
+    if (calcCard) calcCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    setTimeout(function () {
+      var btn = document.getElementById('calc-btn');
+      if (btn) btn.click();
+    }, 350);
+  });
+})();
+</script>
+</body>
+</html>

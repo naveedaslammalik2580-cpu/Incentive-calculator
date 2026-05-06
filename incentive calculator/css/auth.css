@@ -1,0 +1,370 @@
+/* ============================================
+   EQUITYCALC HUB — auth.css
+   Auth modal, nav auth buttons, auth wall,
+   sidebar user section, loading overlay.
+   ============================================ */
+
+/* ============================================
+   NAV AUTH AREA
+   ============================================ */
+.nav-auth {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+
+#nav-auth-guest { display: flex; align-items: center; gap: 8px; }
+#nav-auth-user  { display: flex; align-items: center; gap: 8px; }
+
+.nav-user-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #2563eb;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: .82rem;
+  font-weight: 700;
+  flex-shrink: 0;
+  user-select: none;
+}
+
+.nav-user-name {
+  font-size: .875rem;
+  font-weight: 600;
+  color: #0f172a;
+  max-width: 130px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ============================================
+   AUTH OVERLAY + MODAL
+   ============================================ */
+.auth-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, .52);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.auth-modal {
+  background: #fff;
+  border-radius: 20px;
+  width: 100%;
+  max-width: 420px;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, .22);
+  overflow: hidden;
+  position: relative;
+  font-family: 'Inter', sans-serif;
+  animation: authModalIn .2s ease;
+}
+
+@keyframes authModalIn {
+  from { opacity: 0; transform: scale(.95) translateY(8px); }
+  to   { opacity: 1; transform: scale(1)  translateY(0);    }
+}
+
+/* Close button */
+.auth-modal-header {
+  padding: 16px 20px 0;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.auth-modal-close {
+  background: none;
+  border: none;
+  font-size: 1.05rem;
+  color: #94a3b8;
+  cursor: pointer;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background .15s, color .15s;
+}
+.auth-modal-close:hover { background: #f1f5f9; color: #475569; }
+
+/* Tabs */
+.auth-tabs {
+  display: flex;
+  padding: 0 24px;
+  border-bottom: 1.5px solid #e2e8f0;
+  margin-top: 2px;
+}
+
+.auth-tab {
+  padding: 11px 18px;
+  font-size: .875rem;
+  font-weight: 600;
+  color: #94a3b8;
+  background: none;
+  border: none;
+  border-bottom: 2.5px solid transparent;
+  cursor: pointer;
+  transition: all .15s;
+  font-family: 'Inter', sans-serif;
+  margin-bottom: -1.5px;
+}
+.auth-tab.active        { color: #2563eb; border-bottom-color: #2563eb; }
+.auth-tab:hover:not(.active) { color: #64748b; }
+
+/* Panels */
+.auth-panel          { display: none; padding: 22px 24px 26px; }
+.auth-panel.active   { display: block; }
+
+.auth-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #0f172a;
+  margin: 0 0 4px;
+}
+
+.auth-subtitle {
+  font-size: .845rem;
+  color: #64748b;
+  margin: 0 0 18px;
+}
+
+/* Forgot password link row */
+.auth-forgot-wrap {
+  text-align: right;
+  margin: -6px 0 14px;
+}
+
+/* Error block */
+.auth-error {
+  display: none;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: 8px;
+  padding: 9px 13px;
+  font-size: .82rem;
+  color: #dc2626;
+  margin-bottom: 14px;
+  line-height: 1.4;
+}
+
+/* Submit button */
+.auth-submit-btn { width: 100%; }
+.auth-btn-text   { }
+.auth-btn-loader { display: none; }
+
+/* Success icon */
+.auth-success-icon {
+  font-size: 3rem;
+  text-align: center;
+  margin-bottom: 12px;
+}
+
+/* ============================================
+   AUTH WALL  (dashboard — unauthenticated)
+   ============================================ */
+.auth-wall {
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%);
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.auth-wall-inner {
+  text-align: center;
+  max-width: 460px;
+  width: 100%;
+}
+
+.auth-wall-logo {
+  font-size: 2.8rem;
+  margin-bottom: 6px;
+}
+
+.auth-wall-title {
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: #0f172a;
+  margin: 0 0 12px;
+  font-family: 'Inter', sans-serif;
+}
+
+.auth-wall-desc {
+  color: #64748b;
+  font-size: .9rem;
+  line-height: 1.65;
+  margin: 0 0 28px;
+  font-family: 'Inter', sans-serif;
+}
+
+.auth-wall-buttons {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.auth-wall-features {
+  display: flex;
+  gap: 24px;
+  justify-content: center;
+  margin-top: 28px;
+  flex-wrap: wrap;
+}
+
+.auth-wall-feature {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  font-family: 'Inter', sans-serif;
+}
+
+.auth-wall-feature-icon {
+  font-size: 1.5rem;
+}
+
+.auth-wall-feature-text {
+  font-size: .78rem;
+  color: #64748b;
+  font-weight: 500;
+  text-align: center;
+}
+
+/* ============================================
+   SIDEBAR USER SECTION
+   ============================================ */
+.sidebar-user-section {
+  display: none;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  border-top: 1px solid rgba(255, 255, 255, .12);
+  margin-bottom: 6px;
+}
+
+.sidebar-user-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .2);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: .82rem;
+  font-weight: 700;
+  flex-shrink: 0;
+  user-select: none;
+}
+
+.sidebar-user-details { min-width: 0; flex: 1; }
+
+.sidebar-user-name {
+  font-weight: 600;
+  font-size: .8rem;
+  color: #fff;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sidebar-user-email {
+  font-size: .7rem;
+  color: rgba(255, 255, 255, .5);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ============================================
+   LOADING OVERLAY
+   ============================================ */
+.loading-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(255, 255, 255, .88);
+  backdrop-filter: blur(2px);
+  z-index: 9998;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  font-family: 'Inter', sans-serif;
+}
+
+.loading-text {
+  font-size: .875rem;
+  color: #475569;
+  font-weight: 500;
+}
+
+/* Spinner */
+.spinner {
+  width: 38px;
+  height: 38px;
+  border: 3px solid #e2e8f0;
+  border-top-color: #2563eb;
+  border-radius: 50%;
+  animation: spin .65s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ============================================
+   AUTOSAVE INDICATOR (dashboard)
+   ============================================ */
+.autosave-indicator {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: .78rem;
+  color: #94a3b8;
+}
+
+.autosave-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #10b981;
+  flex-shrink: 0;
+}
+
+.autosave-indicator.saving .autosave-dot {
+  background: #f59e0b;
+  animation: pulse 1s infinite;
+}
+
+.autosave-indicator.error .autosave-dot { background: #ef4444; }
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: .3; }
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+@media (max-width: 480px) {
+  .auth-modal   { border-radius: 14px; }
+  .auth-panel   { padding: 18px 18px 22px; }
+  .auth-tabs    { padding: 0 18px; }
+  .auth-wall-buttons { flex-direction: column; align-items: center; }
+}

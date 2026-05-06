@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Contact IncentiveCalc — questions, bug reports, or feedback about our equity compensation calculator.">
+  <title>Contact – IncentiveCalc</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+  <div class="nav-container">
+    <a href="../index.html" class="nav-logo">
+      <span class="logo-icon">📊</span>
+      <span>IncentiveCalc</span>
+    </a>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="../index.html#calculator" class="nav-link">Calculator</a></li>
+      <li><a href="../dashboard.html" class="nav-link" style="color:#60a5fa;font-weight:700">📊 Dashboard</a></li>
+      <li><a href="blogs.html" class="nav-link">Blogs</a></li>
+      <li><a href="about.html" class="nav-link">About</a></li>
+      <li><a href="contact.html" class="nav-link active">Contact</a></li>
+    </ul>
+    <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- PAGE HERO -->
+<div class="page-hero">
+  <div class="container">
+    <h1>Contact Us</h1>
+    <p>Have a question about our calculator? Found a bug? Or just want to say hi? We'd love to hear from you.</p>
+  </div>
+</div>
+
+<!-- MAIN CONTENT -->
+<section class="section">
+  <div class="container">
+    <div class="contact-grid">
+
+      <!-- Info column -->
+      <div class="contact-info">
+        <div class="contact-info-item">
+          <div class="contact-info-icon">💬</div>
+          <div>
+            <h4>General Enquiries</h4>
+            <p>Questions about how the calculator works, what the results mean, or how to interpret your equity figures.</p>
+          </div>
+        </div>
+        <div class="contact-info-item">
+          <div class="contact-info-icon">🐛</div>
+          <div>
+            <h4>Bug Reports</h4>
+            <p>If you've found an error in our calculation logic or a UI issue, please describe it in detail so we can fix it quickly.</p>
+          </div>
+        </div>
+        <div class="contact-info-item">
+          <div class="contact-info-icon">💡</div>
+          <div>
+            <h4>Feature Requests</h4>
+            <p>Have an idea to make IncentiveCalc more useful? We're always improving based on user feedback.</p>
+          </div>
+        </div>
+        <div class="contact-info-item">
+          <div class="contact-info-icon">⚡</div>
+          <div>
+            <h4>Response Time</h4>
+            <p>We aim to respond to all messages within 1–2 business days. Thank you for your patience.</p>
+          </div>
+        </div>
+        <div class="card" style="background:var(--primary-light); border-color:var(--primary); margin-top:8px;">
+          <p style="font-size:0.87rem; color:var(--primary-darker); line-height:1.7; margin:0;">
+            <strong>Important:</strong> We cannot provide personalised financial or tax advice. For advice specific to your situation, please consult a qualified financial advisor or tax professional.
+          </p>
+        </div>
+      </div>
+
+      <!-- Form column -->
+      <div class="card contact-form-card">
+        <h3 class="card-title">Send Us a Message</h3>
+        <form id="contact-form" novalidate>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="cf-name">Your Name</label>
+              <input type="text" class="form-input" id="cf-name" name="name" placeholder="Jane Smith" autocomplete="name">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="cf-email">Email Address</label>
+              <input type="email" class="form-input" id="cf-email" name="email" placeholder="jane@example.com" autocomplete="email">
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="cf-subject">Subject</label>
+            <select class="form-select" id="cf-subject" name="subject">
+              <option value="">Select a topic…</option>
+              <option value="general">General Question</option>
+              <option value="bug">Bug Report</option>
+              <option value="feature">Feature Request</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="cf-message">Message</label>
+            <textarea class="form-input" id="cf-message" name="message" placeholder="Tell us how we can help…" rows="6"></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block">
+            <span class="btn-icon">✉️</span>
+            Send Message
+          </button>
+          <div class="form-success" id="form-success">
+            ✅ Thank you! Your message has been sent. We'll get back to you within 1–2 business days.
+          </div>
+        </form>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="../index.html" class="nav-logo footer-logo">
+          <span class="logo-icon">📊</span>
+          <span>IncentiveCalc</span>
+        </a>
+        <p class="footer-tagline">Free, advanced Share Incentive Plan (SIP), RSU, and Stock Options calculator. Estimate your equity value and plan your financial future with confidence.</p>
+        <p class="footer-sub">Built for fast, precise equity planning.</p>
+      </div>
+      <div class="footer-links-col">
+        <h4 class="footer-col-title">Resources</h4>
+        <ul class="footer-links">
+          <li><a href="../index.html#calculator">Calculator</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-links-col">
+        <h4 class="footer-col-title">Legal</h4>
+        <ul class="footer-links">
+          <li><a href="privacy.html">Privacy Policy</a></li>
+          <li><a href="terms.html">Terms of Service</a></li>
+          <li><a href="disclaimer.html">Disclaimer</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 IncentiveCalc. All rights reserved.</p>
+      <p class="footer-disclaimer-note">For informational purposes only. Not financial advice.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="../script.js"></script>
+</body>
+</html>

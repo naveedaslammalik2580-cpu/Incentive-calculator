@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="IncentiveCalc — Portfolio Dashboard. Manage equity grants, total compensation, scenario comparison, and PDF reports.">
+  <title>Dashboard — IncentiveCalc</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Chart.js — interactive charts -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <!-- SheetJS — Excel export -->
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.1/package/dist/xlsx.full.min.js"></script>
+  <!-- jsPDF — PDF generation -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <!-- html2canvas — PDF chart capture -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/auth.css">
+</head>
+<body>
+
+<!-- ===================== AUTH WALL ===================== -->
+<!-- Shown when user is not authenticated -->
+<div class="auth-wall" id="auth-wall" style="display:none">
+  <div class="auth-wall-inner">
+    <div class="auth-wall-logo">&#x1F4CA;</div>
+    <h1 class="auth-wall-title">Your Equity Dashboard</h1>
+    <p class="auth-wall-desc">
+      Sign in to access your grants, compensation, scenario comparisons,
+      and saved calculations — all synced securely to your account.
+    </p>
+    <div class="auth-wall-buttons">
+      <button class="btn btn-outline" id="auth-wall-login-btn">Login</button>
+      <button class="btn btn-primary" id="auth-wall-signup-btn">Sign Up Free</button>
+    </div>
+    <div class="auth-wall-features">
+      <div class="auth-wall-feature">
+        <div class="auth-wall-feature-icon">&#x1F4CB;</div>
+        <div class="auth-wall-feature-text">Track grants</div>
+      </div>
+      <div class="auth-wall-feature">
+        <div class="auth-wall-feature-icon">&#x1F4BE;</div>
+        <div class="auth-wall-feature-text">Save calculations</div>
+      </div>
+      <div class="auth-wall-feature">
+        <div class="auth-wall-feature-icon">&#x1F4CA;</div>
+        <div class="auth-wall-feature-text">View charts</div>
+      </div>
+      <div class="auth-wall-feature">
+        <div class="auth-wall-feature-icon">&#x1F510;</div>
+        <div class="auth-wall-feature-text">Secure &amp; private</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== APP LAYOUT ===================== -->
+<div class="app-layout" id="app-layout" style="opacity:0;transition:opacity .25s">
+
+  <!-- ===================== SIDEBAR ===================== -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <a href="index.html" class="sidebar-logo">
+        <span class="sidebar-logo-icon">📊</span>
+        <span>IncentiveCalc</span>
+      </a>
+      <button class="sidebar-close" id="sidebar-close" aria-label="Close sidebar">✕</button>
+    </div>
+
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">Portfolio</div>
+      <a class="sidebar-item active" data-tab="overview" href="#">
+        <span class="sidebar-item-icon">🏠</span>
+        <span>Overview</span>
+      </a>
+      <a class="sidebar-item" data-tab="grants" href="#">
+        <span class="sidebar-item-icon">📋</span>
+        <span>Equity Grants</span>
+        <span class="sidebar-badge" id="grants-count">0</span>
+      </a>
+
+      <div class="nav-section-label">Analysis</div>
+      <a class="sidebar-item" data-tab="compensation" href="#">
+        <span class="sidebar-item-icon">💼</span>
+        <span>Total Compensation</span>
+      </a>
+      <a class="sidebar-item" data-tab="scenarios" href="#">
+        <span class="sidebar-item-icon">🔀</span>
+        <span>Scenarios</span>
+      </a>
+
+      <div class="nav-section-label">Tools</div>
+      <a class="sidebar-item" data-tab="saved" href="#">
+        <span class="sidebar-item-icon">💾</span>
+        <span>Saved Calculations</span>
+      </a>
+      <a class="sidebar-item" data-tab="templates" href="#">
+        <span class="sidebar-item-icon">📄</span>
+        <span>Templates</span>
+      </a>
+      <a class="sidebar-item" data-tab="history" href="#">
+        <span class="sidebar-item-icon">⏱</span>
+        <span>History</span>
+      </a>
+      <a class="sidebar-item" data-tab="export" href="#">
+        <span class="sidebar-item-icon">📤</span>
+        <span>Export &amp; Reports</span>
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <!-- Authenticated: show user name + email -->
+      <div class="sidebar-user-section" id="sidebar-user-section" style="display:none">
+        <div class="sidebar-user-avatar" id="sidebar-user-avatar">U</div>
+        <div class="sidebar-user-details">
+          <div class="sidebar-user-name"  id="sidebar-user-name">User</div>
+          <div class="sidebar-user-email" id="sidebar-user-email">email@example.com</div>
+        </div>
+      </div>
+
+      <!-- Unauthenticated: Login button -->
+      <div id="sidebar-login-wrap" style="margin-bottom:8px">
+        <button class="btn btn-outline-light btn-sm btn-block" id="sidebar-login-btn"
+          style="text-align:center;width:100%">Login / Sign Up</button>
+      </div>
+
+      <!-- Authenticated: Logout button -->
+      <div id="sidebar-logout-wrap" style="display:none;margin-bottom:8px">
+        <button class="btn btn-outline-light btn-sm btn-block" id="sidebar-logout-btn"
+          style="text-align:center;width:100%">Logout</button>
+      </div>
+
+      <a href="index.html" class="btn btn-outline-light btn-sm btn-block" style="text-align:center">← Back to Calculator</a>
+    </div>
+  </aside>
+
+  <!-- Sidebar overlay (mobile) -->
+  <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+  <!-- ===================== MAIN WRAPPER ===================== -->
+  <div class="main-wrapper">
+
+    <!-- ---- Top Bar ---- -->
+    <header class="top-bar">
+      <div class="top-bar-left">
+        <button class="menu-toggle" id="menu-toggle" aria-label="Toggle menu">☰</button>
+        <h1 class="page-title" id="page-title">Portfolio Overview</h1>
+      </div>
+      <div class="top-bar-right">
+        <div class="history-controls">
+          <button class="icon-btn" id="btn-undo" title="Undo (Ctrl+Z)" disabled>↩</button>
+          <button class="icon-btn" id="btn-redo" title="Redo (Ctrl+Y)" disabled>↪</button>
+        </div>
+        <div class="top-bar-divider"></div>
+        <div class="autosave-indicator" id="autosave-indicator">
+          <span class="autosave-dot"></span>
+          <span class="autosave-text">Saved</span>
+        </div>
+        <button class="btn btn-sm btn-primary" id="btn-quick-add-grant">+ Add Grant</button>
+      </div>
+    </header>
+
+    <!-- ---- Content Area ---- -->
+    <main class="content-area">
+
+      <!-- ============================================================
+           PANEL: OVERVIEW
+           ============================================================ -->
+      <div class="panel active" id="panel-overview">
+
+        <!-- Stats grid -->
+        <div class="stats-grid">
+          <div class="stat-card-dash">
+            <div class="stat-card-inner">
+              <div class="stat-icon-wrap blue">💰</div>
+              <div>
+                <div class="stat-label">Total Portfolio Value</div>
+                <div class="stat-value" id="stat-total-value">—</div>
+              </div>
+            </div>
+          </div>
+          <div class="stat-card-dash">
+            <div class="stat-card-inner">
+              <div class="stat-icon-wrap green">✅</div>
+              <div>
+                <div class="stat-label">Vested Value</div>
+                <div class="stat-value" id="stat-vested-value">—</div>
+              </div>
+            </div>
+          </div>
+          <div class="stat-card-dash">
+            <div class="stat-card-inner">
+              <div class="stat-icon-wrap purple">⏳</div>
+              <div>
+                <div class="stat-label">Unvested Value</div>
+                <div class="stat-value" id="stat-unvested-value">—</div>
+              </div>
+            </div>
+          </div>
+          <div class="stat-card-dash">
+            <div class="stat-card-inner">
+              <div class="stat-icon-wrap orange">📋</div>
+              <div>
+                <div class="stat-label">Active Grants</div>
+                <div class="stat-value" id="stat-grant-count">—</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Charts row -->
+        <div class="charts-row">
+          <div class="card chart-card-dash">
+            <div class="card-header">
+              <h3 class="card-title-sm">Portfolio Growth Projection</h3>
+              <div class="chart-controls">
+                <button class="chip active" data-range="1y">1Y</button>
+                <button class="chip" data-range="2y">2Y</button>
+                <button class="chip" data-range="4y">4Y</button>
+              </div>
+            </div>
+            <canvas id="portfolio-growth-chart" height="200"></canvas>
+          </div>
+          <div class="card chart-card-dash">
+            <div class="card-header">
+              <h3 class="card-title-sm">Grant Distribution</h3>
+            </div>
+            <canvas id="grant-distribution-chart" height="200"></canvas>
+          </div>
+        </div>
+
+        <!-- Recent grants -->
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title-sm">Recent Grants</h3>
+            <button class="link-btn" data-tab="grants">View all grants →</button>
+          </div>
+          <div id="recent-grants-list"></div>
+        </div>
+
+      </div><!-- /panel-overview -->
+
+      <!-- ============================================================
+           PANEL: GRANTS
+           ============================================================ -->
+      <div class="panel" id="panel-grants">
+
+        <div class="panel-header">
+          <div class="panel-header-left">
+            <p class="panel-description">Manage your equity grants and track vesting in real time.</p>
+          </div>
+          <div class="panel-header-right">
+            <button class="btn btn-primary btn-sm" id="btn-add-grant">+ Add Grant</button>
+          </div>
+        </div>
+
+        <!-- Portfolio summary cards -->
+        <div class="portfolio-summary">
+          <div class="summary-card blue">
+            <div class="summary-label">Total Value</div>
+            <div class="summary-value" id="ps-total">$0</div>
+          </div>
+          <div class="summary-card green">
+            <div class="summary-label">Vested Value</div>
+            <div class="summary-value" id="ps-vested">$0</div>
+          </div>
+          <div class="summary-card purple">
+            <div class="summary-label">Unvested Value</div>
+            <div class="summary-value" id="ps-unvested">$0</div>
+          </div>
+          <div class="summary-card orange">
+            <div class="summary-label">Total Shares</div>
+            <div class="summary-value" id="ps-shares">0</div>
+          </div>
+        </div>
+
+        <!-- Grant cards list -->
+        <div class="grants-list" id="grants-list"></div>
+
+        <!-- Empty state -->
+        <div class="empty-state" id="grants-empty" style="display:none">
+          <div class="empty-icon">📋</div>
+          <h3>No grants yet</h3>
+          <p>Add your first equity grant to start tracking your portfolio value and vesting schedule.</p>
+          <button class="btn btn-primary" id="btn-add-grant-empty">+ Add Your First Grant</button>
+        </div>
+
+      </div><!-- /panel-grants -->
+
+      <!-- ============================================================
+           PANEL: TOTAL COMPENSATION
+           ============================================================ -->
+      <div class="panel" id="panel-compensation">
+
+        <div class="panel-header">
+          <p class="panel-description">Visualise your total compensation package including salary, bonus, and equity.</p>
+        </div>
+
+        <div class="compensation-layout">
+
+          <!-- Input form -->
+          <div class="card comp-form-card">
+            <h3 class="card-title">Compensation Inputs</h3>
+
+            <div class="form-group">
+              <label class="form-label">Base Salary</label>
+              <div class="input-wrap has-prefix">
+                <span class="input-prefix">$</span>
+                <input type="number" class="form-input" id="comp-base-salary" placeholder="150,000" value="150000" min="0">
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Annual Bonus <span class="label-note">target</span></label>
+              <div class="input-wrap has-prefix">
+                <span class="input-prefix">$</span>
+                <input type="number" class="form-input" id="comp-bonus" placeholder="20,000" value="20000" min="0">
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Sign-On Bonus <span class="label-note">one-time</span></label>
+              <div class="input-wrap has-prefix">
+                <span class="input-prefix">$</span>
+                <input type="number" class="form-input" id="comp-sign-on" placeholder="25,000" value="25000" min="0">
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Annual Equity Value <span class="label-note">est. RSU/option value</span></label>
+              <div class="input-wrap has-prefix">
+                <span class="input-prefix">$</span>
+                <input type="number" class="form-input" id="comp-equity" placeholder="85,000" value="85000" min="0">
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Other Compensation <span class="label-note">benefits, perks</span></label>
+              <div class="input-wrap has-prefix">
+                <span class="input-prefix">$</span>
+                <input type="number" class="form-input" id="comp-other" placeholder="12,000" value="12000" min="0">
+              </div>
+            </div>
+
+            <button class="btn btn-primary btn-block" id="btn-calc-comp">Update Dashboard</button>
+          </div>
+
+          <!-- Dashboard output -->
+          <div class="comp-dashboard">
+
+            <div class="comp-stats-row">
+              <div class="comp-stat-card">
+                <div class="comp-stat-label">Total Compensation</div>
+                <div class="comp-stat-value" id="comp-total">$292,000</div>
+              </div>
+              <div class="comp-stat-card">
+                <div class="comp-stat-label">Monthly Equivalent</div>
+                <div class="comp-stat-value" id="comp-monthly">$24,333</div>
+              </div>
+              <div class="comp-stat-card">
+                <div class="comp-stat-label">Equity Percentage</div>
+                <div class="comp-stat-value accent" id="comp-equity-pct">29.1%</div>
+              </div>
+            </div>
+
+            <div class="comp-charts-row">
+              <div class="card">
+                <h3 class="card-title-sm">Compensation Breakdown</h3>
+                <canvas id="comp-pie-chart" height="260"></canvas>
+              </div>
+              <div class="card">
+                <h3 class="card-title-sm">Year-over-Year Projection</h3>
+                <canvas id="comp-bar-chart" height="260"></canvas>
+              </div>
+            </div>
+
+            <div class="card">
+              <h3 class="card-title-sm" style="margin-bottom:14px">Detailed Breakdown</h3>
+              <div class="table-responsive">
+                <table class="comp-table">
+                  <thead>
+                    <tr>
+                      <th>Component</th>
+                      <th>Annual</th>
+                      <th>Monthly</th>
+                      <th>% of Total</th>
+                    </tr>
+                  </thead>
+                  <tbody id="comp-table-body"></tbody>
+                  <tfoot id="comp-table-foot"></tfoot>
+                </table>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div><!-- /panel-compensation -->
+
+      <!-- ============================================================
+           PANEL: SCENARIO COMPARISON
+           ============================================================ -->
+      <div class="panel" id="panel-scenarios">
+
+        <div class="panel-header">
+          <div class="panel-header-left">
+            <p class="panel-description">Compare up to 5 scenarios side by side and identify the best outcome.</p>
+          </div>
+          <div class="panel-header-right">
+            <button class="btn btn-outline btn-sm" id="btn-add-scenario">+ Add Scenario</button>
+          </div>
+        </div>
+
+        <!-- Scenario cards -->
+        <div class="scenarios-container" id="scenarios-container"></div>
+
+        <!-- Comparison chart -->
+        <div class="card" style="margin-bottom:16px">
+          <div class="card-header">
+            <h3 class="card-title-sm">Scenario Value Over Time</h3>
+            <button class="btn btn-sm btn-outline" id="btn-download-comparison">⬇ Download Chart</button>
+          </div>
+          <canvas id="scenario-comparison-chart" height="260"></canvas>
+        </div>
+
+        <!-- Comparison table -->
+        <div class="card">
+          <h3 class="card-title-sm" style="margin-bottom:14px">Side-by-Side Metrics</h3>
+          <div class="table-responsive">
+            <table class="comparison-table" id="comparison-table"></table>
+          </div>
+        </div>
+
+      </div><!-- /panel-scenarios -->
+
+      <!-- ============================================================
+           PANEL: SAVED CALCULATIONS
+           ============================================================ -->
+      <div class="panel" id="panel-saved">
+
+        <div class="panel-header">
+          <div class="panel-header-left">
+            <p class="panel-description">Access and manage all your saved portfolios and calculations.</p>
+          </div>
+          <div class="panel-header-right">
+            <div class="search-wrap">
+              <input type="text" class="search-input" id="saved-search" placeholder="Search saved...">
+            </div>
+            <button class="btn btn-primary btn-sm" id="btn-save-current">💾 Save Current</button>
+          </div>
+        </div>
+
+        <div class="saved-grid" id="saved-grid"></div>
+
+        <div class="empty-state" id="saved-empty" style="display:none">
+          <div class="empty-icon">💾</div>
+          <h3>No saved calculations</h3>
+          <p>Save your current portfolio to access it here later, or share it with your advisor.</p>
+          <button class="btn btn-primary" id="btn-save-current-empty">💾 Save Current Portfolio</button>
+        </div>
+
+      </div><!-- /panel-saved -->
+
+      <!-- ============================================================
+           PANEL: TEMPLATES
+           ============================================================ -->
+      <div class="panel" id="panel-templates">
+
+        <div class="panel-header">
+          <div class="panel-header-left">
+            <p class="panel-description">Start quickly with pre-built templates for common equity compensation scenarios.</p>
+          </div>
+          <div class="panel-header-right">
+            <div class="filter-tabs" id="template-filters">
+              <button class="filter-tab active" data-filter="all">All</button>
+              <button class="filter-tab" data-filter="conservative">Conservative</button>
+              <button class="filter-tab" data-filter="growth">High Growth</button>
+              <button class="filter-tab" data-filter="startup">Startup</button>
+              <button class="filter-tab" data-filter="faang">Big Tech</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="templates-grid" id="templates-grid"></div>
+
+      </div><!-- /panel-templates -->
+
+      <!-- ============================================================
+           PANEL: HISTORY
+           ============================================================ -->
+      <div class="panel" id="panel-history">
+
+        <div class="panel-header">
+          <div class="panel-header-left">
+            <p class="panel-description">View your change history, undo changes, and restore previous portfolio states.</p>
+          </div>
+          <div class="panel-header-right">
+            <button class="btn btn-sm btn-ghost btn-danger" id="btn-clear-history">Clear History</button>
+          </div>
+        </div>
+
+        <div class="history-toolbar">
+          <button class="btn btn-sm btn-outline" id="btn-undo-main" disabled>↩ Undo</button>
+          <button class="btn btn-sm btn-outline" id="btn-redo-main" disabled>↪ Redo</button>
+          <span class="history-position-text" id="history-position">No history</span>
+          <div style="margin-left:auto;font-size:.8rem;color:var(--text-muted)">
+            Keyboard: <kbd style="background:var(--bg);border:1px solid var(--border);border-radius:4px;padding:1px 6px;font-size:.75rem">Ctrl+Z</kbd> Undo ·
+            <kbd style="background:var(--bg);border:1px solid var(--border);border-radius:4px;padding:1px 6px;font-size:.75rem">Ctrl+Y</kbd> Redo ·
+            <kbd style="background:var(--bg);border:1px solid var(--border);border-radius:4px;padding:1px 6px;font-size:.75rem">Ctrl+S</kbd> Save
+          </div>
+        </div>
+
+        <div class="history-timeline" id="history-timeline"></div>
+
+        <div class="empty-state" id="history-empty" style="display:none">
+          <div class="empty-icon">⏱</div>
+          <h3>No history yet</h3>
+          <p>Changes to your portfolio will appear here, allowing you to undo and compare versions.</p>
+        </div>
+
+      </div><!-- /panel-history -->
+
+      <!-- ============================================================
+           PANEL: EXPORT & REPORTS
+           ============================================================ -->
+      <div class="panel" id="panel-export">
+
+        <div class="panel-header">
+          <p class="panel-description">Export your data and generate professional reports for your advisor or records.</p>
+        </div>
+
+        <div class="export-grid">
+
+          <!-- PDF Report -->
+          <div class="card export-card">
+            <div class="export-card-icon">📄</div>
+            <h3>PDF Report</h3>
+            <p>Generate a comprehensive PDF report with grants, compensation, charts, and scenario comparisons.</p>
+            <div class="export-options">
+              <label class="checkbox-label">
+                <input type="checkbox" id="pdf-include-grants" checked>
+                <span>Include Grants</span>
+              </label>
+              <label class="checkbox-label">
+                <input type="checkbox" id="pdf-include-comp" checked>
+                <span>Include Compensation</span>
+              </label>
+              <label class="checkbox-label">
+                <input type="checkbox" id="pdf-include-scenarios" checked>
+                <span>Include Scenarios</span>
+              </label>
+              <label class="checkbox-label">
+                <input type="checkbox" id="pdf-include-charts" checked>
+                <span>Include Charts</span>
+              </label>
+            </div>
+            <button class="btn btn-primary btn-block" id="btn-generate-pdf" style="margin-top:auto">Generate PDF</button>
+            <button class="btn btn-outline btn-block" id="btn-preview-pdf" style="margin-top:8px">Preview Report</button>
+          </div>
+
+          <!-- CSV -->
+          <div class="card export-card">
+            <div class="export-card-icon">📊</div>
+            <h3>CSV Export</h3>
+            <p>Export comma-separated values for use in spreadsheets, analysis tools, or your financial advisor.</p>
+            <div class="export-options">
+              <label class="checkbox-label">
+                <input type="checkbox" id="csv-grants" checked>
+                <span>Grants Data</span>
+              </label>
+              <label class="checkbox-label">
+                <input type="checkbox" id="csv-vesting" checked>
+                <span>Vesting Schedule</span>
+              </label>
+              <label class="checkbox-label">
+                <input type="checkbox" id="csv-compensation" checked>
+                <span>Compensation Data</span>
+              </label>
+              <label class="checkbox-label">
+                <input type="checkbox" id="csv-scenarios" checked>
+                <span>Scenario Comparison</span>
+              </label>
+            </div>
+            <button class="btn btn-primary btn-block" id="btn-export-csv" style="margin-top:auto">Export as CSV</button>
+          </div>
+
+          <!-- Excel -->
+          <div class="card export-card">
+            <div class="export-card-icon">📗</div>
+            <h3>Excel Workbook</h3>
+            <p>Export a multi-sheet Excel workbook with all your data, formatted and ready for analysis.</p>
+            <div class="export-options">
+              <label class="checkbox-label">
+                <input type="checkbox" id="xlsx-grants" checked>
+                <span>Grants Sheet</span>
+              </label>
+              <label class="checkbox-label">
+                <input type="checkbox" id="xlsx-vesting" checked>
+                <span>Vesting Schedule</span>
+              </label>
+              <label class="checkbox-label">
+                <input type="checkbox" id="xlsx-comp" checked>
+                <span>Compensation Sheet</span>
+              </label>
+              <label class="checkbox-label">
+                <input type="checkbox" id="xlsx-projections" checked>
+                <span>Scenario Projections</span>
+              </label>
+            </div>
+            <button class="btn btn-primary btn-block" id="btn-export-xlsx" style="margin-top:auto">Export as Excel</button>
+          </div>
+
+        </div>
+
+        <!-- Shareable Link -->
+        <div class="card" style="margin-top:16px">
+          <h3 class="card-title-sm" style="margin-bottom:8px">Shareable Link</h3>
+          <p class="text-muted" style="margin-bottom:12px">Generate a URL with your portfolio encoded. All data stays in the URL — no server required.</p>
+          <div class="share-link-wrap">
+            <input type="text" class="form-input" id="share-link-input" readonly placeholder="Click Generate to create a shareable link...">
+            <button class="btn btn-primary btn-sm" id="btn-generate-link">Generate</button>
+            <button class="btn btn-outline btn-sm" id="btn-copy-link" disabled>Copy</button>
+          </div>
+        </div>
+
+      </div><!-- /panel-export -->
+
+    </main><!-- /content-area -->
+  </div><!-- /main-wrapper -->
+</div><!-- /app-layout -->
+
+<!-- =====================================================================
+     MODALS
+     ===================================================================== -->
+
+<!-- Add / Edit Grant Modal -->
+<div class="modal-overlay" id="modal-overlay" style="display:none">
+  <div class="modal">
+    <div class="modal-header">
+      <h2 class="modal-title" id="modal-grant-title">Add New Grant</h2>
+      <button class="modal-close" id="modal-grant-close" aria-label="Close">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-row-2">
+        <div class="form-group">
+          <label class="form-label">Grant Title *</label>
+          <input type="text" class="form-input" id="g-title" placeholder="e.g. Series B Performance Grant">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Grant Type *</label>
+          <select class="form-select" id="g-type">
+            <option value="RSU">RSU (Restricted Stock Unit)</option>
+            <option value="ISO">ISO (Incentive Stock Option)</option>
+            <option value="NSO">NSO (Non-qualified Stock Option)</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row-2">
+        <div class="form-group">
+          <label class="form-label">Total Shares *</label>
+          <input type="number" class="form-input" id="g-shares" placeholder="e.g. 10000" min="1">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Current Share Price *</label>
+          <div class="input-wrap has-prefix">
+            <span class="input-prefix">$</span>
+            <input type="number" class="form-input" id="g-current-price" placeholder="e.g. 45.50" min="0" step="0.01">
+          </div>
+        </div>
+      </div>
+      <div class="form-group" id="g-strike-group" style="display:none">
+        <label class="form-label">Strike Price *</label>
+        <div class="input-wrap has-prefix">
+          <span class="input-prefix">$</span>
+          <input type="number" class="form-input" id="g-strike-price" placeholder="e.g. 20.00" min="0" step="0.01">
+        </div>
+      </div>
+      <div class="form-row-2">
+        <div class="form-group">
+          <label class="form-label">Grant Date *</label>
+          <input type="date" class="form-input" id="g-grant-date">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Vesting Start Date</label>
+          <input type="date" class="form-input" id="g-vesting-start">
+        </div>
+      </div>
+      <div class="form-row-2">
+        <div class="form-group">
+          <label class="form-label">Vesting Period <span class="label-note">Years</span></label>
+          <div class="input-wrap has-suffix">
+            <input type="number" class="form-input" id="g-vesting-years" placeholder="4" min="1" max="10">
+            <span class="input-suffix">yrs</span>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Cliff Period <span class="label-note">Years</span></label>
+          <div class="input-wrap has-suffix">
+            <input type="number" class="form-input" id="g-cliff" placeholder="1" min="0" max="4">
+            <span class="input-suffix">yrs</span>
+          </div>
+        </div>
+      </div>
+      <div class="form-row-2">
+        <div class="form-group">
+          <label class="form-label">Annual Growth Rate</label>
+          <div class="input-wrap has-suffix">
+            <input type="number" class="form-input" id="g-growth" placeholder="10" min="0" max="200" step="0.1">
+            <span class="input-suffix">%</span>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Tax Rate</label>
+          <div class="input-wrap has-suffix">
+            <input type="number" class="form-input" id="g-tax-rate" placeholder="30" min="0" max="100" step="0.1">
+            <span class="input-suffix">%</span>
+          </div>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Notes <span class="label-note">Optional</span></label>
+        <textarea class="form-input" id="g-notes" rows="2" placeholder="Any notes about this grant..."></textarea>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-outline" id="btn-cancel-grant">Cancel</button>
+      <button class="btn btn-primary" id="btn-save-grant">Save Grant</button>
+    </div>
+  </div>
+</div>
+
+<!-- Delete Confirmation Modal -->
+<div class="modal-overlay" id="confirm-overlay" style="display:none">
+  <div class="modal modal-sm">
+    <div class="modal-header">
+      <h2 class="modal-title">Confirm Delete</h2>
+      <button class="modal-close" id="confirm-close">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="confirm-icon">🗑</div>
+      <p class="confirm-msg" id="confirm-msg">Are you sure you want to delete this grant?</p>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-outline" id="btn-confirm-cancel">Cancel</button>
+      <button class="btn btn-danger" id="btn-confirm-delete">Delete</button>
+    </div>
+  </div>
+</div>
+
+<!-- Save Calculation Modal -->
+<div class="modal-overlay" id="save-overlay" style="display:none">
+  <div class="modal modal-sm">
+    <div class="modal-header">
+      <h2 class="modal-title">Save Calculation</h2>
+      <button class="modal-close" id="save-close">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-group">
+        <label class="form-label">Name this calculation *</label>
+        <input type="text" class="form-input" id="save-name" placeholder="e.g. Q2 2026 Portfolio Review">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Tags <span class="label-note">optional, comma-separated</span></label>
+        <input type="text" class="form-input" id="save-tags" placeholder="e.g. Q2, planning, IPO">
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-outline" id="btn-save-cancel">Cancel</button>
+      <button class="btn btn-primary" id="btn-save-confirm">Save</button>
+    </div>
+  </div>
+</div>
+
+<!-- Template Preview Modal -->
+<div class="modal-overlay" id="template-overlay" style="display:none">
+  <div class="modal">
+    <div class="modal-header">
+      <h2 class="modal-title" id="template-modal-title">Template Preview</h2>
+      <button class="modal-close" id="template-close">✕</button>
+    </div>
+    <div class="modal-body" id="template-modal-body"></div>
+    <div class="modal-footer">
+      <button class="btn btn-outline" id="btn-template-cancel">Cancel</button>
+      <button class="btn btn-primary" id="btn-template-apply">Apply Template →</button>
+    </div>
+  </div>
+</div>
+
+<!-- PDF Preview Modal -->
+<div class="modal-overlay" id="pdf-overlay" style="display:none">
+  <div class="modal modal-xl">
+    <div class="modal-header">
+      <h2 class="modal-title">Report Preview</h2>
+      <button class="modal-close" id="pdf-close">✕</button>
+    </div>
+    <div class="modal-body" id="pdf-preview-body" style="max-height:70vh;overflow-y:auto;background:#f8fafc"></div>
+    <div class="modal-footer">
+      <button class="btn btn-outline" id="btn-pdf-cancel">Close</button>
+      <button class="btn btn-primary" id="btn-pdf-download">⬇ Download PDF</button>
+    </div>
+  </div>
+</div>
+
+<!-- =====================================================================
+     AUTH MODAL  (shared with index.html)
+     ===================================================================== -->
+<div class="auth-overlay" id="auth-overlay" style="display:none" role="dialog" aria-modal="true" aria-label="Sign in or create account">
+  <div class="auth-modal">
+    <div class="auth-modal-header">
+      <button class="auth-modal-close" id="auth-close" aria-label="Close">&#x2715;</button>
+    </div>
+    <div class="auth-tabs" id="auth-tabs">
+      <button class="auth-tab active" data-auth-tab="login">Login</button>
+      <button class="auth-tab" data-auth-tab="signup">Sign Up</button>
+    </div>
+
+    <!-- Login -->
+    <div class="auth-panel active" id="auth-panel-login">
+      <h2 class="auth-title">Welcome back</h2>
+      <p class="auth-subtitle">Sign in to access your dashboard</p>
+      <div class="form-group">
+        <label class="form-label">Email</label>
+        <input type="email" class="form-input" id="auth-login-email" placeholder="your@email.com" autocomplete="email">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Password</label>
+        <input type="password" class="form-input" id="auth-login-password" placeholder="&#xB7;&#xB7;&#xB7;&#xB7;&#xB7;&#xB7;&#xB7;&#xB7;" autocomplete="current-password">
+      </div>
+      <div class="auth-forgot-wrap">
+        <a href="#" id="auth-forgot-link" class="link-btn" style="font-size:.82rem">Forgot password?</a>
+      </div>
+      <div class="auth-error" id="auth-login-error"></div>
+      <button class="btn btn-primary auth-submit-btn" id="auth-login-submit">
+        <span class="auth-btn-text">Sign In</span>
+        <span class="auth-btn-loader">Signing in&#x2026;</span>
+      </button>
+    </div>
+
+    <!-- Sign Up -->
+    <div class="auth-panel" id="auth-panel-signup">
+      <h2 class="auth-title">Create your account</h2>
+      <p class="auth-subtitle">Free forever. No credit card required.</p>
+      <div class="form-group">
+        <label class="form-label">Full Name</label>
+        <input type="text" class="form-input" id="auth-signup-name" placeholder="Your name" autocomplete="name">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Email</label>
+        <input type="email" class="form-input" id="auth-signup-email" placeholder="your@email.com" autocomplete="email">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Password <span class="label-note">min. 6 characters</span></label>
+        <input type="password" class="form-input" id="auth-signup-password" placeholder="&#xB7;&#xB7;&#xB7;&#xB7;&#xB7;&#xB7;&#xB7;&#xB7;" autocomplete="new-password">
+      </div>
+      <div class="auth-error" id="auth-signup-error"></div>
+      <button class="btn btn-primary auth-submit-btn" id="auth-signup-submit">
+        <span class="auth-btn-text">Create Account</span>
+        <span class="auth-btn-loader">Creating account&#x2026;</span>
+      </button>
+    </div>
+
+    <!-- Reset Password -->
+    <div class="auth-panel" id="auth-panel-reset">
+      <h2 class="auth-title">Reset password</h2>
+      <p class="auth-subtitle">Enter your email and we'll send a reset link</p>
+      <div class="form-group">
+        <label class="form-label">Email</label>
+        <input type="email" class="form-input" id="auth-reset-email" placeholder="your@email.com">
+      </div>
+      <div class="auth-error" id="auth-reset-error"></div>
+      <button class="btn btn-primary" style="width:100%" id="auth-reset-submit">Send Reset Link</button>
+      <div style="text-align:center;margin-top:14px">
+        <a href="#" id="auth-back-to-login" class="link-btn" style="font-size:.82rem">&#x2190; Back to Login</a>
+      </div>
+    </div>
+
+    <!-- Reset Sent -->
+    <div class="auth-panel" id="auth-panel-reset-sent">
+      <div class="auth-success-icon">&#x2709;&#xFE0F;</div>
+      <h2 class="auth-title" style="text-align:center">Check your email</h2>
+      <p class="auth-subtitle" style="text-align:center;margin-bottom:20px">
+        A password reset link has been sent to your inbox.
+      </p>
+      <button class="btn btn-outline" style="width:100%" id="auth-back-from-reset">Back to Login</button>
+    </div>
+
+    <!-- Update Password (shown after clicking recovery link) -->
+    <div class="auth-panel" id="auth-panel-update-password">
+      <h2 class="auth-title">Set new password</h2>
+      <p class="auth-subtitle">Choose a strong password for your account</p>
+      <div class="form-group">
+        <label class="form-label">New Password <span class="label-note">min. 6 characters</span></label>
+        <input type="password" class="form-input" id="auth-new-password" placeholder="&#xB7;&#xB7;&#xB7;&#xB7;&#xB7;&#xB7;&#xB7;&#xB7;" autocomplete="new-password">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Confirm Password</label>
+        <input type="password" class="form-input" id="auth-new-password-confirm" placeholder="&#xB7;&#xB7;&#xB7;&#xB7;&#xB7;&#xB7;&#xB7;&#xB7;" autocomplete="new-password">
+      </div>
+      <div class="auth-error" id="auth-update-password-error"></div>
+      <button class="btn btn-primary auth-submit-btn" id="auth-update-password-submit">
+        <span class="auth-btn-text">Update Password</span>
+        <span class="auth-btn-loader">Updating&#x2026;</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- =====================================================================
+     TOAST NOTIFICATION
+     ===================================================================== -->
+<div class="toast" id="toast" style="display:none">
+  <span class="toast-icon" id="toast-icon">✓</span>
+  <span class="toast-msg" id="toast-msg">Saved successfully</span>
+</div>
+
+<!-- =====================================================================
+     JAVASCRIPT MODULES
+     Load order: CDN → config → supabase-client → utils → storage →
+                 auth → db → app modules → app (bootstraps last)
+     ===================================================================== -->
+
+<!-- Supabase CDN (must be first) -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<!-- Project config + Supabase client init -->
+<script src="js/config.js"></script>
+<script src="js/supabase-client.js"></script>
+
+<!-- Core utilities + storage (storage uses Utils + DB) -->
+<script src="js/utils.js"></script>
+<script src="js/storage.js"></script>
+
+<!-- Auth + DB services (auth uses DB; storage sync uses both) -->
+<script src="js/auth.js"></script>
+<script src="js/db.js"></script>
+
+<!-- Dashboard modules -->
+<script src="js/mock-data.js"></script>
+<script src="js/charts.js"></script>
+<script src="js/history.js"></script>
+<script src="js/grants.js"></script>
+<script src="js/overview.js"></script>
+<script src="js/compensation.js"></script>
+<script src="js/scenarios.js"></script>
+<script src="js/templates.js"></script>
+<script src="js/saved.js"></script>
+<script src="js/export.js"></script>
+<script src="js/pdf.js"></script>
+
+<!-- App orchestrator — bootstraps Auth then App -->
+<script src="js/app.js"></script>
+
+</body>
+</html>

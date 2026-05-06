@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="IncentiveCalc Blog — Articles on RSUs, stock options, ESOPs, equity negotiation, tax planning, and vesting schedules.">
+  <title>Blog – IncentiveCalc</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+  <div class="nav-container">
+    <a href="../index.html" class="nav-logo">
+      <span class="logo-icon">📊</span>
+      <span>IncentiveCalc</span>
+    </a>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="../index.html#calculator" class="nav-link">Calculator</a></li>
+      <li><a href="../dashboard.html" class="nav-link" style="color:#60a5fa;font-weight:700">📊 Dashboard</a></li>
+      <li><a href="blogs.html" class="nav-link active">Blogs</a></li>
+      <li><a href="about.html" class="nav-link">About</a></li>
+      <li><a href="contact.html" class="nav-link">Contact</a></li>
+    </ul>
+    <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- ===================== BLOG LISTING VIEW ===================== -->
+<div id="view-listing">
+
+  <div class="page-hero">
+    <div class="container">
+      <h1>Equity Insights</h1>
+      <p>Practical guides on RSUs, stock options, tax planning, and negotiation — written for employees, not accountants.</p>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="container">
+      <div class="blog-grid" id="blog-grid">
+        <!-- Rendered by JS -->
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<!-- ===================== BLOG DETAIL VIEW ===================== -->
+<div id="view-detail" style="display:none">
+
+  <div class="page-hero" id="detail-hero">
+    <div class="container">
+      <p style="font-size:0.85rem;opacity:0.6;margin-bottom:10px">
+        <a href="#" id="detail-back-hero" style="color:rgba(255,255,255,0.7);text-decoration:none">← Back to all articles</a>
+      </p>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="container">
+      <article class="blog-article">
+        <header class="blog-article-header">
+          <div id="detail-tag"></div>
+          <h1 id="detail-title"></h1>
+          <div class="blog-article-meta" id="detail-meta"></div>
+        </header>
+        <div class="blog-article-body" id="detail-body"></div>
+        <div class="blog-back">
+          <a href="#" id="detail-back" class="btn btn-outline">← Back to all articles</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="../index.html" class="nav-logo footer-logo">
+          <span class="logo-icon">📊</span>
+          <span>IncentiveCalc</span>
+        </a>
+        <p class="footer-tagline">Free, advanced Share Incentive Plan (SIP), RSU, and Stock Options calculator. Estimate your equity value and plan your financial future with confidence.</p>
+        <p class="footer-sub">Built for fast, precise equity planning.</p>
+      </div>
+      <div class="footer-links-col">
+        <h4 class="footer-col-title">Resources</h4>
+        <ul class="footer-links">
+          <li><a href="../index.html#calculator">Calculator</a></li>
+          <li><a href="blogs.html">Blog</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-links-col">
+        <h4 class="footer-col-title">Legal</h4>
+        <ul class="footer-links">
+          <li><a href="privacy.html">Privacy Policy</a></li>
+          <li><a href="terms.html">Terms of Service</a></li>
+          <li><a href="disclaimer.html">Disclaimer</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 IncentiveCalc. All rights reserved.</p>
+      <p class="footer-disclaimer-note">For informational purposes only. Not financial advice.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+
+  /* ===================== ARTICLE DATA ===================== */
+  var articles = [
+    {
+      slug: 'understanding-rsus',
+      tag: 'Equity Basics',
+      tagClass: '',
+      title: 'Understanding RSUs: A Complete Guide for Employees',
+      desc: 'RSUs are one of the most common forms of equity compensation, but many employees don\'t fully understand how they work or what they\'re actually worth. This guide covers everything.',
+      date: 'May 1, 2026',
+      readTime: '6 min read',
+      body: `
+        <p>Restricted Stock Units (RSUs) have become the dominant form of equity compensation at public companies and late-stage startups. Unlike stock options, RSUs are straightforward — they always have value as long as the underlying stock is worth anything. But there are nuances around vesting, taxation, and timing that every employee should understand.</p>
+
+        <h2>What Is an RSU?</h2>
+        <p>An RSU is a promise from your employer to grant you a specific number of company shares in the future, subject to a vesting schedule. You do not own the shares until they vest — and you don't pay to receive them. Once vested, the shares are deposited into your brokerage account and are yours to hold or sell.</p>
+        <p>The key distinction from stock options: RSUs have intrinsic value from day one. If the stock is trading at $50 and you have 1,000 RSUs, your grant is worth $50,000 at current prices — regardless of any strike price.</p>
+
+        <h2>How Vesting Works</h2>
+        <p>Most RSU grants come with a 4-year vesting schedule, often with a 1-year cliff. This means:</p>
+        <ul>
+          <li>Nothing vests for the first 12 months (the cliff)</li>
+          <li>25% of your grant vests at the 1-year anniversary</li>
+          <li>The remaining 75% vests monthly or quarterly over the next 3 years</li>
+        </ul>
+        <p>Some companies use graded monthly vesting from day one with no cliff, or back-weighted schedules that give more shares in later years to encourage retention.</p>
+
+        <div class="blog-callout">
+          <strong>Example:</strong> You receive 1,000 RSUs on January 1. With a standard 4-year / 1-year cliff schedule, 250 shares vest on January 1 of the following year, then roughly 63 shares vest each quarter for the next 3 years.
+        </div>
+
+        <h2>Taxation of RSUs</h2>
+        <p>RSUs are taxed as <strong>ordinary income</strong> at the point of vesting — not when they are granted. The taxable amount is the fair market value of the shares on the vesting date. Your employer will typically withhold shares to cover the tax bill (a process called "sell-to-cover"), so you may receive fewer shares than the number that vested.</p>
+        <p>After vesting, any further gains or losses when you eventually sell the shares are treated as capital gains (short-term if held under 1 year, long-term if held over 1 year).</p>
+
+        <h2>What Happens When You Leave</h2>
+        <p>Unvested RSUs are forfeited when you leave a company, whether you resign or are laid off. Vested shares are already yours — they remain in your brokerage account. Always check the exact terms of your grant agreement, as some employers have a post-termination window or acceleration provisions.</p>
+
+        <h2>How to Use the Calculator</h2>
+        <p>Our <a href="../index.html#calculator" style="color:var(--primary);font-weight:600">Equity Value Calculator</a> lets you model your RSU value over your vesting period. Enter your current share price, number of shares, vesting period, estimated annual growth, and tax rate to see your projected after-tax value — year by year.</p>
+        <p>Run all three scenarios (Conservative, Moderate, Aggressive) to understand the range of outcomes before making any decisions about when to sell.</p>
+      `
+    },
+    {
+      slug: 'stock-options-vs-rsus',
+      tag: 'Comparisons',
+      tagClass: 'green',
+      title: 'Stock Options vs RSUs: Which Equity Package Is Better for You?',
+      desc: 'Both are common forms of equity compensation, but they work very differently. Here\'s how to think about each one and which is likely to serve you better.',
+      date: 'April 22, 2026',
+      readTime: '7 min read',
+      body: `
+        <p>When evaluating a job offer or renegotiating compensation, you'll often face a choice (or receive) either stock options or RSUs. Both give you a stake in the company, but the mechanics, risk profiles, and tax implications are meaningfully different. Understanding the difference can be worth tens of thousands of dollars.</p>
+
+        <h2>The Core Difference</h2>
+        <p><strong>RSUs</strong> are granted to you outright. Once vested, you receive shares and owe taxes on their value. Simple.</p>
+        <p><strong>Stock options</strong> give you the <em>right</em> to purchase shares at a fixed price (the strike price) at a future date. They only have value if the market price exceeds the strike price. If not, they are "underwater" and worth nothing.</p>
+
+        <h2>When Stock Options Win</h2>
+        <ul>
+          <li><strong>Early-stage startups:</strong> Options with a low strike price have enormous upside if the company grows significantly. A $0.10 strike on shares now worth $50 is a 500× return on each share.</li>
+          <li><strong>Aggressive growth companies:</strong> If the stock is expected to grow 5–10× over your tenure, options give you leveraged exposure to that upside.</li>
+          <li><strong>Tax timing flexibility:</strong> With ISOs (Incentive Stock Options), you may be able to time your exercise and hold for long-term capital gains treatment, potentially saving significantly on taxes.</li>
+        </ul>
+
+        <h2>When RSUs Win</h2>
+        <ul>
+          <li><strong>Public companies with stable or moderate growth:</strong> RSUs are guaranteed to have value as long as the stock isn't zero.</li>
+          <li><strong>Risk-averse employees:</strong> No purchase required, no risk of options expiring worthless.</li>
+          <li><strong>Companies with a high current share price:</strong> When the strike price is set at a high market value, options need enormous growth to be meaningful.</li>
+        </ul>
+
+        <div class="blog-callout">
+          <strong>Rule of thumb:</strong> If you're at a pre-IPO startup with strong growth prospects, options can be transformative. If you're at an established public company, RSUs offer more certainty and simplicity.
+        </div>
+
+        <h2>Tax Comparison</h2>
+        <p><strong>RSUs:</strong> Taxed as ordinary income at vesting. Any subsequent gain is capital gains.</p>
+        <p><strong>NSOs (Non-qualified Stock Options):</strong> Taxed as ordinary income on the spread (market price minus strike price) at exercise.</p>
+        <p><strong>ISOs (Incentive Stock Options):</strong> No ordinary income tax at exercise (though AMT may apply). Long-term capital gains if you meet the holding requirements.</p>
+
+        <h2>Which Should You Negotiate For?</h2>
+        <p>At a public company, RSUs are the norm and the safer choice. At a private startup where you believe in the company's trajectory, ask for options with a low strike price set close to today's fair market value (409A valuation). The earlier you join, typically the lower the strike price — and the greater the potential upside.</p>
+      `
+    },
+    {
+      slug: 'negotiate-equity-package',
+      tag: 'Career & Money',
+      tagClass: 'purple',
+      title: 'How to Negotiate Your Equity Compensation Package',
+      desc: 'Most employees accept the first equity offer they receive. Here\'s how to research, evaluate, and negotiate a better deal — without jeopardizing the offer.',
+      date: 'April 14, 2026',
+      readTime: '8 min read',
+      body: `
+        <p>Equity compensation is often the largest component of total compensation in tech — sometimes worth more than base salary over a 4-year period. Yet most employees spend more time negotiating their salary than their equity package. This is a costly mistake.</p>
+
+        <h2>Step 1: Know What You're Being Offered</h2>
+        <p>Before negotiating, make sure you fully understand the offer. Ask the recruiter or hiring manager:</p>
+        <ul>
+          <li>How many shares or RSUs are being granted?</li>
+          <li>What is the current share price / 409A valuation?</li>
+          <li>What is the total number of fully diluted shares outstanding? (This tells you your percentage ownership.)</li>
+          <li>What is the vesting schedule and cliff?</li>
+          <li>For options: what is the strike price and option type (ISO vs NSO)?</li>
+          <li>Is there an acceleration clause (single-trigger or double-trigger) in case of acquisition?</li>
+        </ul>
+
+        <h2>Step 2: Research Market Rates</h2>
+        <p>Use compensation data from Levels.fyi, Glassdoor, Blind, or LinkedIn Salary to understand what peers in similar roles at similar companies receive. Look at total compensation (TC), not just base salary. A 20% higher base salary is meaningless if the equity is half the market rate.</p>
+
+        <div class="blog-callout">
+          <strong>Tip:</strong> For public companies, the stock price is known. For private companies, ask for the most recent preferred stock price from the last funding round and the 409A valuation (the IRS-approved fair market value used for option strike prices).
+        </div>
+
+        <h2>Step 3: Model the Value</h2>
+        <p>Use our <a href="../index.html#calculator" style="color:var(--primary);font-weight:600">Equity Value Calculator</a> to model what your package could be worth under different growth scenarios. This gives you a grounded, numbers-based starting point for negotiation — not just a gut feeling.</p>
+
+        <h2>Step 4: Make the Ask</h2>
+        <p>Equity grants are often more flexible than base salary, especially at startups. When negotiating:</p>
+        <ul>
+          <li><strong>Be specific:</strong> "Based on my research, I was expecting a grant closer to X shares. Is there flexibility there?"</li>
+          <li><strong>Offer a reason:</strong> "I have a competing offer at Y that includes Z RSUs."</li>
+          <li><strong>Consider the full picture:</strong> If they can't move on equity, ask about a signing bonus, earlier refresh cycle, or higher starting salary.</li>
+          <li><strong>Don't accept verbally without time to review:</strong> Ask for the offer letter and take 24–48 hours to evaluate.</li>
+        </ul>
+
+        <h2>What to Watch Out For</h2>
+        <p><strong>Vesting cliff:</strong> Don't leave a previous company's unvested equity on the table without understanding what you're giving up and whether the new employer will compensate you for it.</p>
+        <p><strong>Refresh grants:</strong> Ask what the typical annual refresh looks like — this is equity granted each year to retain existing employees and is often as important as the initial grant.</p>
+        <p><strong>Post-termination exercise window:</strong> For options, you typically have 90 days to exercise after leaving. Some companies offer 1–10 years. This matters enormously for private companies.</p>
+      `
+    },
+    {
+      slug: 'tax-planning-equity',
+      tag: 'Tax & Finance',
+      tagClass: '',
+      title: 'Tax Planning for RSUs and Stock Options: What Every Employee Should Know',
+      desc: 'Equity compensation can create surprising tax bills if you\'re not prepared. Learn the key tax events, strategies, and mistakes to avoid before your shares vest.',
+      date: 'April 5, 2026',
+      readTime: '7 min read',
+      body: `
+        <p>Equity compensation is generous — until the tax bill arrives. Many employees are caught off guard by the ordinary income taxes triggered at vesting, the potential AMT liability from ISO exercises, or the capital gains treatment when they finally sell. Understanding the key tax events in advance lets you plan ahead and keep more of what you've earned.</p>
+
+        <h2>RSU Tax Events</h2>
+        <p>RSUs trigger a single tax event: vesting. The fair market value of the shares on the vesting date is treated as ordinary income and added to your W-2 (or equivalent in your country). This means:</p>
+        <ul>
+          <li>Your employer will withhold taxes — usually by selling a portion of vested shares ("sell-to-cover")</li>
+          <li>The withholding rate may not match your actual tax bracket (federal withholding defaults to 22% for supplemental wages, but your bracket may be higher)</li>
+          <li>You may need to make estimated tax payments to avoid underpayment penalties</li>
+        </ul>
+
+        <div class="blog-callout">
+          <strong>Important:</strong> If your employer withholds at 22% but your marginal rate is 32%, you owe the difference at tax time. Track your vesting schedule and set aside the additional amount proactively.
+        </div>
+
+        <h2>After Vesting: Capital Gains Treatment</h2>
+        <p>Once RSUs vest and are deposited in your account, the <strong>cost basis</strong> is the fair market value on the vesting date. Any gain or loss when you sell is then a capital gain or loss:</p>
+        <ul>
+          <li><strong>Short-term:</strong> Sold within 1 year of vesting → taxed at ordinary income rates</li>
+          <li><strong>Long-term:</strong> Sold more than 1 year after vesting → taxed at lower capital gains rates (0%, 15%, or 20% depending on income)</li>
+        </ul>
+
+        <h2>Stock Option Tax Events</h2>
+        <h3>Non-Qualified Stock Options (NSOs)</h3>
+        <p>When you exercise NSOs, you owe ordinary income tax on the "spread" — the difference between the exercise price and the market price at the time of exercise. This is true even if you don't sell the shares. If the stock price later falls after exercise, you may have a capital loss but you've already paid income taxes on the spread.</p>
+
+        <h3>Incentive Stock Options (ISOs)</h3>
+        <p>ISOs have no ordinary income tax at exercise — but the spread triggers an <strong>Alternative Minimum Tax (AMT)</strong> adjustment. If you exercise a large amount of ISOs and the stock later drops significantly, you could face an AMT bill on gains that have since evaporated. Consult a tax professional before exercising a large ISO tranche.</p>
+
+        <h2>Practical Tax Planning Tips</h2>
+        <ul>
+          <li>Use our calculator to project your after-tax equity value before making decisions</li>
+          <li>Speak with a CPA who specialises in equity compensation before large vesting events or option exercises</li>
+          <li>Consider making estimated quarterly tax payments in years with heavy vesting</li>
+          <li>For long-tenured employees, track your cost basis carefully as it changes with each vesting tranche</li>
+          <li>If you hold ISOs at a private company, model AMT exposure before exercising</li>
+        </ul>
+      `
+    },
+    {
+      slug: 'vesting-cliff-explained',
+      tag: 'Equity Basics',
+      tagClass: '',
+      title: 'The Vesting Cliff: What It Means for Your Equity',
+      desc: 'The 1-year cliff is a standard part of most equity grants — but many employees don\'t understand what it means until it\'s too late. Here\'s a clear explanation.',
+      date: 'March 28, 2026',
+      readTime: '5 min read',
+      body: `
+        <p>The "cliff" is one of the most important — and least understood — concepts in equity compensation. If you leave a company before reaching the cliff, you walk away with zero equity, regardless of how long you've been there. Understanding it protects you from leaving (or being let go) at the worst possible time.</p>
+
+        <h2>What Is a Vesting Cliff?</h2>
+        <p>A vesting cliff is a minimum tenure requirement before any equity vests. The most common structure is a <strong>1-year cliff</strong>: you receive no vested shares for the first 12 months of employment, then a large tranche vests all at once on your 1-year anniversary.</p>
+        <p>After the cliff, vesting typically continues on a monthly or quarterly schedule for the remaining 3 years of a standard 4-year grant.</p>
+
+        <div class="blog-callout">
+          <strong>Example:</strong> 1,000 RSUs, 4-year vest, 1-year cliff. At 11 months: 0 shares vested. At 12 months: 250 shares vest at once. Then ~21 shares vest each month for the next 36 months.
+        </div>
+
+        <h2>Why Do Companies Use Cliffs?</h2>
+        <p>The cliff serves the company's interest in ensuring a minimum commitment before paying out equity. It filters out employees who might join briefly and leave, and reduces the administrative overhead of handling equity for employees who churn quickly. From the company's perspective, it's fair: you're rewarded for staying.</p>
+
+        <h2>Cliff vs Graded Vesting</h2>
+        <p><strong>Cliff vesting</strong>: All of a tranche vests on a single date (the cliff). No incremental vesting before that date.</p>
+        <p><strong>Graded vesting</strong>: Equity vests in increments over time — for example, 25% per year for 4 years, with no single-date event. Employees begin accumulating equity immediately.</p>
+        <p>Most tech company RSU and option grants combine both: a 1-year cliff followed by monthly graded vesting.</p>
+
+        <h2>What Happens If You Leave Before the Cliff?</h2>
+        <p>If you resign or are terminated before your cliff date, your unvested equity is forfeited. There are no pro-rata partial vestings before the cliff. This is a significant financial risk to consider when:</p>
+        <ul>
+          <li>Evaluating a job offer that requires leaving a current grant before its cliff</li>
+          <li>Negotiating start date (even a month earlier can matter)</li>
+          <li>Responding to a layoff offer — check if a severance package includes cliff acceleration</li>
+        </ul>
+
+        <h2>Cliff Acceleration in Acquisitions</h2>
+        <p>Some employment agreements include <strong>single-trigger acceleration</strong> (equity vests automatically upon acquisition) or <strong>double-trigger acceleration</strong> (equity vests only if you are also terminated after the acquisition). Always check your grant agreement for these provisions — they can be extremely valuable in M&A scenarios.</p>
+
+        <h2>Planning Around the Cliff</h2>
+        <p>If you're considering leaving a company, time your departure strategically. Leaving one week before the cliff date can cost you tens of thousands of dollars. Similarly, when evaluating a new offer, understand when your current grants cliff and factor that into your decision.</p>
+      `
+    },
+    {
+      slug: 'esop-rsu-options-comparison',
+      tag: 'Comparisons',
+      tagClass: 'green',
+      title: 'ESOP vs RSU vs Stock Options: A Side-by-Side Comparison',
+      desc: 'Three common equity compensation structures — but they work very differently. This comparison breaks down the mechanics, tax treatment, and ideal use case for each.',
+      date: 'March 19, 2026',
+      readTime: '6 min read',
+      body: `
+        <p>Equity compensation comes in several flavors, and mixing them up can lead to poor financial decisions. Whether you're evaluating an offer, managing an existing grant, or just trying to understand your compensation package, here's a direct comparison of the three most common structures.</p>
+
+        <h2>RSU (Restricted Stock Unit)</h2>
+        <p><strong>How it works:</strong> Your employer grants you shares that vest over time. No purchase required. Once vested, the shares are yours outright.</p>
+        <p><strong>Value:</strong> Always positive (as long as the stock is worth anything). The value equals: <em>shares × current stock price</em>.</p>
+        <p><strong>Tax treatment:</strong> Taxed as ordinary income at vesting based on fair market value. Subsequent price changes taxed as capital gains.</p>
+        <p><strong>Best for:</strong> Employees at established public companies who want certainty and simplicity. No exercise decision required.</p>
+
+        <h2>Stock Options (NSO / ISO)</h2>
+        <p><strong>How it works:</strong> You receive the right to buy company shares at a fixed strike price. You profit from the difference between the market price and the strike price — but only if the market price exceeds the strike.</p>
+        <p><strong>Value:</strong> = max(0, market price − strike price) × shares. Can be zero if "underwater."</p>
+        <p><strong>Tax treatment:</strong>
+          <ul>
+            <li><strong>NSOs:</strong> Spread taxed as ordinary income at exercise.</li>
+            <li><strong>ISOs:</strong> No income tax at exercise; AMT may apply. Favourable capital gains treatment if holding requirements are met.</li>
+          </ul>
+        </p>
+        <p><strong>Best for:</strong> Early employees at high-growth startups where the current stock price is low and significant appreciation is expected.</p>
+
+        <div class="blog-callout">
+          <strong>Key risk with options:</strong> If you leave, you typically have only 90 days to exercise. At a private company, this may require paying cash for shares you cannot yet sell. Always read your post-termination exercise window.
+        </div>
+
+        <h2>ESOP (Employee Stock Ownership Plan)</h2>
+        <p><strong>How it works:</strong> A company-sponsored plan where the company contributes shares (or cash to buy shares) to a trust on behalf of employees. Participation is often automatic and shares are allocated based on salary and tenure. ESOPs are most common at privately held companies.</p>
+        <p><strong>Value:</strong> Based on the company's annual 409A valuation. Employees often don't know the exact value until shares are distributed (typically at retirement, termination, or company sale).</p>
+        <p><strong>Tax treatment:</strong> Contributions are tax-deferred. Distributions taxed as ordinary income. Rollovers to an IRA may be available.</p>
+        <p><strong>Best for:</strong> Long-tenured employees at ESOP-owned private companies, particularly those approaching retirement. Less suitable for equity-as-upside in a startup context.</p>
+
+        <h2>Quick Comparison Table</h2>
+        <div style="overflow-x:auto;margin:20px 0">
+          <table style="width:100%;border-collapse:collapse;font-size:0.875rem">
+            <thead>
+              <tr style="background:var(--primary-light)">
+                <th style="padding:10px 14px;text-align:left;border:1px solid var(--border);color:var(--primary-dark)">Feature</th>
+                <th style="padding:10px 14px;text-align:left;border:1px solid var(--border);color:var(--primary-dark)">RSU</th>
+                <th style="padding:10px 14px;text-align:left;border:1px solid var(--border);color:var(--primary-dark)">Stock Options</th>
+                <th style="padding:10px 14px;text-align:left;border:1px solid var(--border);color:var(--primary-dark)">ESOP</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td style="padding:9px 14px;border:1px solid var(--border);font-weight:600;color:var(--text-primary)">Purchase required?</td>
+                <td style="padding:9px 14px;border:1px solid var(--border)">No</td>
+                <td style="padding:9px 14px;border:1px solid var(--border)">Yes (exercise price)</td>
+                <td style="padding:9px 14px;border:1px solid var(--border)">No</td>
+              </tr>
+              <tr style="background:var(--bg)">
+                <td style="padding:9px 14px;border:1px solid var(--border);font-weight:600;color:var(--text-primary)">Can be worthless?</td>
+                <td style="padding:9px 14px;border:1px solid var(--border)">Only if stock = $0</td>
+                <td style="padding:9px 14px;border:1px solid var(--border)">Yes (if underwater)</td>
+                <td style="padding:9px 14px;border:1px solid var(--border)">Unlikely (diversified)</td>
+              </tr>
+              <tr>
+                <td style="padding:9px 14px;border:1px solid var(--border);font-weight:600;color:var(--text-primary)">Tax event</td>
+                <td style="padding:9px 14px;border:1px solid var(--border)">At vesting</td>
+                <td style="padding:9px 14px;border:1px solid var(--border)">At exercise (NSO) / sale (ISO)</td>
+                <td style="padding:9px 14px;border:1px solid var(--border)">At distribution</td>
+              </tr>
+              <tr style="background:var(--bg)">
+                <td style="padding:9px 14px;border:1px solid var(--border);font-weight:600;color:var(--text-primary)">Upside potential</td>
+                <td style="padding:9px 14px;border:1px solid var(--border)">Moderate–High</td>
+                <td style="padding:9px 14px;border:1px solid var(--border)">Very High</td>
+                <td style="padding:9px 14px;border:1px solid var(--border)">Moderate</td>
+              </tr>
+              <tr>
+                <td style="padding:9px 14px;border:1px solid var(--border);font-weight:600;color:var(--text-primary)">Common at</td>
+                <td style="padding:9px 14px;border:1px solid var(--border)">Public tech companies</td>
+                <td style="padding:9px 14px;border:1px solid var(--border)">Startups / pre-IPO</td>
+                <td style="padding:9px 14px;border:1px solid var(--border)">Private / employee-owned firms</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>Which Should You Choose?</h2>
+        <p>If you have a choice, consider your stage in your career, your risk tolerance, and the company's growth trajectory. Early-stage startups with low 409A valuations and strong growth prospects favour options. Established public companies favour RSUs. Long-tenured employees at stable private firms may find ESOPs most valuable as a retirement vehicle.</p>
+        <p>Use our <a href="../index.html#calculator" style="color:var(--primary);font-weight:600">Equity Value Calculator</a> to model any of these scenarios side-by-side and understand what your equity could be worth under different growth assumptions.</p>
+      `
+    }
+  ];
+
+  /* ===================== RENDER LISTING ===================== */
+  function renderListing() {
+    var grid = document.getElementById('blog-grid');
+    grid.innerHTML = articles.map(function (a) {
+      return '<div class="card blog-card">' +
+        '<div class="blog-card-meta">' +
+          '<span class="blog-tag ' + a.tagClass + '">' + a.tag + '</span>' +
+          '<span class="blog-date">' + a.date + '</span>' +
+        '</div>' +
+        '<h3 class="blog-card-title">' + a.title + '</h3>' +
+        '<p class="blog-card-desc">' + a.desc + '</p>' +
+        '<a href="#' + a.slug + '" class="btn btn-outline btn-sm blog-read-more">Read More &#x2192;</a>' +
+      '</div>';
+    }).join('');
+  }
+
+  /* ===================== RENDER DETAIL ===================== */
+  function renderDetail(article) {
+    document.getElementById('detail-tag').innerHTML = '<span class="blog-tag ' + article.tagClass + '">' + article.tag + '</span>';
+    document.getElementById('detail-title').textContent = article.title;
+    document.getElementById('detail-meta').textContent = article.date + ' · ' + article.readTime;
+    document.getElementById('detail-body').innerHTML = article.body;
+    document.title = article.title + ' – IncentiveCalc';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  /* ===================== ROUTING ===================== */
+  function route() {
+    var slug = window.location.hash.slice(1);
+    var listing = document.getElementById('view-listing');
+    var detail  = document.getElementById('view-detail');
+
+    if (slug) {
+      var article = null;
+      for (var i = 0; i < articles.length; i++) {
+        if (articles[i].slug === slug) { article = articles[i]; break; }
+      }
+      if (article) {
+        listing.style.display = 'none';
+        detail.style.display  = '';
+        renderDetail(article);
+        return;
+      }
+    }
+
+    listing.style.display = '';
+    detail.style.display  = 'none';
+    document.title = 'Blog – IncentiveCalc';
+  }
+
+  /* Back links clear the hash */
+  document.getElementById('detail-back').addEventListener('click', function (e) {
+    e.preventDefault();
+    history.pushState('', document.title, window.location.pathname);
+    route();
+  });
+  document.getElementById('detail-back-hero').addEventListener('click', function (e) {
+    e.preventDefault();
+    history.pushState('', document.title, window.location.pathname);
+    route();
+  });
+
+  /* Navbar scroll shadow */
+  var navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', function () {
+    navbar.classList.toggle('scrolled', window.scrollY > 30);
+  }, { passive: true });
+
+  /* Mobile hamburger */
+  document.getElementById('nav-toggle').addEventListener('click', function () {
+    document.getElementById('nav-links').classList.toggle('open');
+  });
+
+  /* Init */
+  renderListing();
+  route();
+  window.addEventListener('hashchange', route);
+})();
+</script>
+</body>
+</html>
